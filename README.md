@@ -10,9 +10,8 @@ The suffix `rin` stands for *rate independent*.
 [![True stress plotted against strain and time for eight cycles of increasing amplitude. The CM2 response is superimposed on measurements from coupon SRC37.](docs/cyclic-fit.svg)](docs/cyclic-fit.pdf)
 
 The `CM2` model combines two backstress components with plastic strain memory.
-For coupon `SRC37`, cut from the flat wall of an ASTM A500 Grade C hollow
-structural section, the mean absolute stress difference was **0.94 ksi**
-across the 492 points used for calibration.
+The calibration used 492 resampled points from coupon `SRC37`, cut from
+the flat wall of an ASTM A500 Grade C hollow structural section.
 
 The fit covers two cycles at each nominal strain amplitude of ±1%, ±2%, ±3%
 and ±4%. Young’s modulus was fixed at 28,500 ksi and Poisson’s ratio at 0.3.
