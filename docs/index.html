@@ -333,14 +333,14 @@ dialog::backdrop, .shade { background: #07182b70; backdrop-filter: blur(3px) }
       <a href="#overview"><svg class="icon" aria-hidden="true"><use href="#i-overview"/></svg>Overview</a><a href="#init"><svg class="icon" aria-hidden="true"><use href="#i-init"/></svg>init</a><a href="#calibrate"><svg class="icon" aria-hidden="true"><use href="#i-calibrate"/></svg>calibrate</a><div class="children"><a href="#calibrate-material">material</a><a href="#calibrate-component">component</a><a href="#calibrate-hybrid">hybrid</a><a href="#calibrate-nested">nested</a></div><a href="#evaluate"><svg class="icon" aria-hidden="true"><use href="#i-evaluate"/></svg>evaluate</a><div class="children"><a href="#evaluate-material">material</a><a href="#evaluate-component">component</a></div><a href="#sample"><svg class="icon" aria-hidden="true"><use href="#i-sample"/></svg>sample</a>
       <h2 class="label">Get started</h2>
       <a href="#installation"><svg class="icon"><use href="#i-book"/></svg>Installation</a>
-      <a href="#calibrate-a-linear-kinematic-model"><svg class="icon"><use href="#i-play"/></svg>First calibration</a>
+      <a href="#example-study-with-j2rin-init"><svg class="icon"><use href="#i-play"/></svg>Example study</a>
       <a href="#reproduce-the-cyclic-fit"><svg class="icon"><use href="#i-cycle"/></svg>Cyclic fit example</a>
       <a href="#troubleshooting"><svg class="icon"><use href="#i-help"/></svg>Troubleshooting</a>
     </nav>
     <nav id="guide-nav" aria-label="Guide chapters">
       <a class="back" href="#overview"><svg class="icon"><use href="#i-arrow"/></svg>Command reference</a>
       <h2 class="label">Get started</h2>
-      <a href="#installation">Installation</a><a href="#simulate-the-stress-response-to-cyclic-strain">Simulate the stress response to cyclic strain</a><a href="#calibrate-a-linear-kinematic-model">Calibrate a linear kinematic model</a><h2 class="label">Workflows</h2><a href="#plan-a-reproducible-comparison">Plan a reproducible comparison</a><a href="#reproduce-the-cyclic-fit">Reproduce the cyclic fit</a><a href="#project-files">Project files</a><a href="#prepare-material-histories">Prepare material histories</a><a href="#choose-a-material">Choose a material</a><a href="#define-a-fit-and-run-it">Define a fit and run it</a><a href="#interpret-material-errors">Interpret material errors</a><a href="#component-replay-and-calibration">Component replay and calibration</a><a href="#troubleshooting">Troubleshooting</a><a href="#reference-files">Example and source files</a>
+      <a href="#installation">Installation</a><a href="#simulate-the-stress-response-to-cyclic-strain">Simulate the stress response to cyclic strain</a><a href="#example-study-with-j2rin-init">Example study with <code>j2rin init</code></a><h2 class="label">Workflows</h2><a href="#plan-a-reproducible-comparison">Plan a reproducible comparison</a><a href="#reproduce-the-cyclic-fit">Reproduce the cyclic fit</a><a href="#project-files">Project files</a><a href="#prepare-material-histories">Prepare material histories</a><a href="#choose-a-material">Choose a material</a><a href="#define-a-fit-and-run-it">Define a fit and run it</a><a href="#interpret-material-errors">Interpret material errors</a><a href="#component-replay-and-calibration">Component replay and calibration</a><a href="#troubleshooting">Troubleshooting</a><a href="#reference-files">Example and source files</a>
     </nav>
   </aside>
   <main id="content" tabindex="-1">
@@ -379,12 +379,12 @@ dialog::backdrop, .shade { background: #07182b70; backdrop-filter: blur(3px) }
       </div>
       <div class="cards"><a class="card" href="#init"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-init"/></svg></span><strong>init</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="description">Create a project with a runnable synthetic calibration.</span></a><a class="card" href="#calibrate"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-calibrate"/></svg></span><strong>calibrate</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="description">Fit material parameters using one of four calibration strategies.</span></a><a class="card" href="#evaluate"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-evaluate"/></svg></span><strong>evaluate</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="description">Evaluate material or component responses. Add <code>--plot</code> for figures.</span></a><a class="card" href="#sample"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-sample"/></svg></span><strong>sample</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="description">Inspect loading histories and sampling without a simulation.</span></a></div>
       <div class="start">
-        <h2>First calibration</h2>
-        <p>Create an optional example study and calibrate a linear kinematic model using synthetic tensile data.</p>
+        <h2>Example study with <code>j2rin init</code></h2>
+        <p>Create a study, run the calibration on the supplied tensile data and inspect the results.</p>
         <pre><code class="language-sh">j2rin init my-study
 cd my-study
 j2rin calibrate material -df synthetic -mknb LK -md nm -ns -xtol 1e-10 -ftol 1e-12</code></pre>
-        <a href="#calibrate-a-linear-kinematic-model">Inspect the inputs and expected result <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a href="#example-study-with-j2rin-init">Explore the study files and results <svg class="icon"><use href="#i-arrow"/></svg></a>
       </div>
     </article>
     <article id="init" class="command">
@@ -1135,15 +1135,14 @@ The returned true stress has one value per strain point. Here Young’s modulus
 (<code>E</code>), initial yield stress (<code>syo</code>) and kinematic hardening modulus (<code>C</code>)
 are in ksi, so the stress output is also in ksi. Poisson’s ratio (<code>nu</code>) is
 dimensionless and defaults to 0.3.</p>
-<a class="next" href="#calibrate-a-linear-kinematic-model">Calibrate a linear kinematic model<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-<article class="guide" id="calibrate-a-linear-kinematic-model"><div class="crumb">Workflow guide</div><h1>Calibrate a linear kinematic model</h1><p>This example estimates the kinematic hardening modulus <code>C</code> from ten synthetic
-tensile observations. The initial value is 600 ksi.</p>
-<h3 id="create-an-example-study">Create an example study</h3>
+<a class="next" href="#example-study-with-j2rin-init">Example study with <code>j2rin init</code><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+<article class="guide" id="example-study-with-j2rin-init"><div class="crumb">Workflow guide</div><h1>Example study with <code>j2rin init</code></h1><p>The optional <code>j2rin init</code> command creates a self-contained study with
+synthetic tensile data, editable settings and a directory for results.</p>
 <pre><code class="language-sh">j2rin init my-study
 </code></pre>
-<p><strong><code>j2rin init</code> is optional.</strong> It creates the following files in a new or
-empty directory and prints the calibration command. It leaves an occupied
-directory untouched. The settings use JSON with comments (JSONC).</p>
+<p>The command creates <code>my-study/</code> or uses an existing empty directory.
+It leaves an occupied directory untouched. The settings use JSON with
+comments (JSONC).</p>
 <pre><code class="language-text">my-study/
 ├── j2rin.jsonc                 Data, settings and output paths
 ├── materials.jsonc             Parameters, switches and bounds
@@ -1152,7 +1151,10 @@ directory untouched. The settings use JSON with comments (JSONC).</p>
 ├── data/synthetic/tension.csv  Synthetic tensile data
 └── results/                    Empty until the first run
 </code></pre>
-<h3 id="run-the-calibration">Run the calibration</h3>
+<h3 id="run-the-example-calibration">Run the example calibration</h3>
+<p><code>j2rin init</code> prints the calibration command without running it. The example
+estimates the kinematic hardening modulus <code>C</code> from ten synthetic tensile
+observations, starting at 600 ksi.</p>
 <pre><code class="language-sh">cd my-study
 j2rin calibrate material -df synthetic -mknb LK -md nm -ns -xtol 1e-10 -ftol 1e-12
 </code></pre>
@@ -1161,6 +1163,7 @@ selects the <code>synthetic</code> dataset (<code>-df</code>) and linear kinemat
 The Nelder–Mead optimizer (<code>-md nm</code>) varies only <code>C</code>. Young’s modulus,
 Poisson’s ratio and the initial yield stress remain fixed.
 The <code>-ns</code> option retains all ten observations on their original strain grid.</p>
+<h3 id="inspect-the-results">Inspect the results</h3>
 <p>The fit recovers <strong><code>C</code> ≈ 1,000 ksi</strong>. Each run creates a directory under
 <code>results/synthetic/LK/nelder_mead/</code> containing the starting configuration
 (<code>configuration.json</code>) and the calibrated parameters and convergence status

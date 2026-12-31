@@ -61,20 +61,18 @@ The returned true stress has one value per strain point. Here Young’s modulus
 are in ksi, so the stress output is also in ksi. Poisson’s ratio (`nu`) is
 dimensionless and defaults to 0.3.
 
-## Calibrate a linear kinematic model
+## Example study with `j2rin init`
 
-This example estimates the kinematic hardening modulus `C` from ten synthetic
-tensile observations. The initial value is 600 ksi.
-
-### Create an example study
+The optional `j2rin init` command creates a self-contained study with
+synthetic tensile data, editable settings and a directory for results.
 
 ```sh
 j2rin init my-study
 ```
 
-**`j2rin init` is optional.** It creates the following files in a new or
-empty directory and prints the calibration command. It leaves an occupied
-directory untouched. The settings use JSON with comments (JSONC).
+The command creates `my-study/` or uses an existing empty directory.
+It leaves an occupied directory untouched. The settings use JSON with
+comments (JSONC).
 
 ```text
 my-study/
@@ -86,7 +84,11 @@ my-study/
 └── results/                    Empty until the first run
 ```
 
-### Run the calibration
+### Run the example calibration
+
+`j2rin init` prints the calibration command without running it. The example
+estimates the kinematic hardening modulus `C` from ten synthetic tensile
+observations, starting at 600 ksi.
 
 ```sh
 cd my-study
@@ -98,6 +100,8 @@ selects the `synthetic` dataset (`-df`) and linear kinematic model (`-mknb LK`).
 The Nelder–Mead optimizer (`-md nm`) varies only `C`. Young’s modulus,
 Poisson’s ratio and the initial yield stress remain fixed.
 The `-ns` option retains all ten observations on their original strain grid.
+
+### Inspect the results
 
 The fit recovers **`C` ≈ 1,000 ksi**. Each run creates a directory under
 `results/synthetic/LK/nelder_mead/` containing the starting configuration

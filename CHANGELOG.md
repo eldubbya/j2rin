@@ -9,7 +9,7 @@ force–displacement histories.
 ### Included workflows
 
 - Use `j2rin.simulate` in Python to compute axial stress on a prescribed
-  strain grid. The [first calibration](README.md#calibrate-a-linear-kinematic-model)
+  strain grid. The [example study](README.md#example-study-with-j2rin-init)
   uses synthetic tensile data and needs no external solver.
 - [Replay the CM2 fit](docs/WORKFLOWS.md#reproduce-the-cyclic-fit) to 16
   loading ramps of coupon `SRC37`. The saved fit holds Young’s modulus at
