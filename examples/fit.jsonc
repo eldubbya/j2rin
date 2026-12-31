@@ -1,0 +1,8 @@
+{
+  // Calibrate the linear kinematic model on synthetic tension data in ksi.
+  "parameters": {"E": 28500.0, "nu": 0.3, "syo": 40.0, "C": 600.0},
+  // Select this alternative starting point with -px .reference.
+  "parameters.reference": {"E": 28500.0, "nu": 0.3, "syo": 40.0, "C": 900.0},
+  "switches": {"E": false, "syo": false, "C": true},
+  "boundaries": {"E": [28500, 28500], "syo": [40, 40], "C": [0, 2000]}
+}

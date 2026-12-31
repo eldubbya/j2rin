@@ -1,0 +1,13 @@
+# Keep source distributions independent of local experiments and solver installations.
+prune tests
+exclude j2rin.jsonc j2rin.toml materials.json materials.jsonc controls.jsonc components.yml components.jsonc
+include CHANGELOG.md CITATION.cff
+include src/calibrate.py src/evaluate.py src/sampling.py
+include src/j2rin/py.typed
+include examples/fit.jsonc examples/tension.csv
+include examples/hss/fit.jsonc examples/hss/controls.jsonc
+include docs/WORKFLOWS.md docs/cyclic-fit.svg docs/cyclic-fit.pdf
+include docs/index.html
+exclude docs/SCALAR_FORMULATION_REVIEW.md docs/IDENTIFIABILITY.md
+include benchmarks/response.py tools/check_distribution.py
+global-exclude *.py[cod] *.nbc *.nbi

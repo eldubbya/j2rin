@@ -1,0 +1,48 @@
+name: Verify Python distribution
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install build "ruff>=0.12,<1"
+      - run: python -m build
+      - run: python tools/check_distribution.py
+      - name: Run the installed commands and examples outside the checkout
+        shell: bash
+        run: |
+          python -m pip install dist/*.whl
+          python -m pip check
+          python -m tarfile --filter data -e dist/*.tar.gz "$RUNNER_TEMP/packaged"
+          cd "$RUNNER_TEMP"/packaged/j2rin-*/
+          python -c "import doctest, j2rin, sys; assert 'site-packages' in j2rin.__file__; sys.exit(bool(doctest.testmod(j2rin, verbose=True).failed))"
+          j2rin --help
+          for command in init calibrate evaluate sample; do
+            j2rin "$command" --help
+          done
+          for strategy in material component hybrid nested; do
+            j2rin calibrate "$strategy" --help
+          done
+          for domain in material component; do
+            j2rin evaluate "$domain" --help
+          done
+          j2rin init "$RUNNER_TEMP/study"
+          j2rin calibrate material --project "$RUNNER_TEMP/study/j2rin.jsonc" -df synthetic -mknb LK -md nm -ns
+          j2rin evaluate material --no-project -df synthetic -dfp examples -mknb LK -pf examples/fit.jsonc -hk tension -ns
+          j2rin evaluate material --no-project -df synthetic -dfp examples -mknb LK -pf examples/fit.jsonc -hk tension -ns --plot --write_curves
+      - run: ruff check src tools benchmarks
+      - run: ruff check src --select D
+      - run: ruff format --check src tools benchmarks

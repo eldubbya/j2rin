@@ -1,0 +1,10 @@
+{
+  // Two cycles per amplitude. Stop before the large tensile excursion on ramp 16.
+  "memory": {
+    "HSS": {
+      "exclusions": {
+        "SRC37": {"sim": {"rmax": 15}}
+      }
+    }
+  }
+}

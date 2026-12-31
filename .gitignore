@@ -1,0 +1,53 @@
+/data/
+# Private study inputs in this checkout
+/j2rin.jsonc
+/j2rin.toml
+/materials.json
+/materials.jsonc
+/controls.jsonc
+/components.yml
+/components.jsonc
+/results/
+/examples/hss/SRC*.csv
+desktop.ini
+*.lnk
+src_*.zip
+docs/terminal-svg/
+docs/YP-to-md/
+AGENTS.md
+tools/batchopt/output
+.old/
+
+*.nbc
+*.nbi
+unf/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Environments
+.venv/
+venv/
+.pixi/
+
+# Build/output
+build/
+dist/
+out/
+
+# IDE/editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak

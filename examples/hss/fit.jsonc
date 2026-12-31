@@ -1,0 +1,73 @@
+{
+  // Starting values for CM2. Stress and modulus are in ksi.
+  "parameters": {
+    "C": [19000, 420],
+    "go": [590, 16],
+    "a": [2, 0.65],
+    "Dinf": [460, 13],
+    "Do": [850, 18],
+    "cinf": [9, 5.4],
+    "Qo": -22,
+    "Qinf": -11,
+    "b": 87,
+    "c": 70,
+    "eta": 0.425,
+    "syo": 44,
+    "E": 28500,
+    "nu": 0.3
+  },
+
+  // Estimate 18 coefficients. Hold Young’s modulus and Poisson’s ratio fixed.
+  "switches": {
+    "C": [true, true],
+    "go": [true, true],
+    "a": [true, true],
+    "Dinf": [true, true],
+    "Do": [true, true],
+    "cinf": [true, true],
+    "Qo": true,
+    "Qinf": true,
+    "b": true,
+    "c": true,
+    "eta": true,
+    "syo": true,
+    "E": false,
+    "nu": false
+  },
+
+  // Bounds for this coupon fit, in physical units.
+  "boundaries": {
+    "C": [[10000, 25000], [100, 900]],
+    "go": [[300, 1000], [1, 50]],
+    "a": [[0.1, 15], [0.1, 15]],
+    "Dinf": [[200, 850], [1, 45]],
+    "Do": [[300, 1000], [1, 50]],
+    "cinf": [[0.1, 25], [0.1, 25]],
+    "Qo": [-25, 0],
+    "Qinf": [-20, 10],
+    "b": [10, 200],
+    "c": [10, 200],
+    "eta": [0.1, 0.5],
+    "syo": [30, 60],
+    "E": [28500, 28500],
+    "nu": [0.3, 0.3]
+  },
+
+  // Replay the fitted response directly with -px .fitted.
+  "parameters.fitted": {
+    "C": [19461.476322266382, 518.0289900610168],
+    "go": [683.4976859960955, 0.9999999999999998],
+    "a": [1.7591414868886954, 5.102466485803754],
+    "Dinf": [219.81154733910958, 36.53593082001217],
+    "Do": [1000.0, 38.10268315244963],
+    "cinf": [9.592829165622028, 0.09999999999999987],
+    "Qo": -22.42169401765028,
+    "Qinf": -12.025849045537068,
+    "b": 186.38898496646507,
+    "c": 200.0,
+    "eta": 0.26703483640712483,
+    "syo": 47.3188520457053,
+    "E": 28500.0,
+    "nu": 0.3
+  }
+}

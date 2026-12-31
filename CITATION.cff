@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite the version you used."
+type: software
+title: "j2rin"
+authors:
+  - given-names: Lucas
+    family-names: Wilson
+    email: "generic.ravine674@passmail.net"
+version: "0.1.0"
+keywords:
+  - J2 plasticity
+  - cyclic plasticity
+  - constitutive modeling
+  - material calibration
+  - computational mechanics
+  - parameter identifiability
