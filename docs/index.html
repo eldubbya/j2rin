@@ -1736,12 +1736,6 @@ source. Abaqus/Standard needs a configured Fortran compiler to build it.</p>
 constants, 28 state variables and two user output variables. Use elements with
 three direct stress components and either one or three shear components.
 The routine uses Windows paths for its diagnostic logs.</p>
-<p><strong>Match the material definition to the source file.</strong> The repository’s
-<code>cm2.f90</code> expects <code>Do</code> and <code>Dinf</code>. The <code>numerical/CM.f90</code> file in the
-<a href="https://doi.org/10.5281/zenodo.22087404">coupon archive</a> uses <code>ainf</code> and
-<code>binf</code> in those positions and requires 33 state variables. Regenerate the
-material definition if you switch routines. Do not reuse the same
-<code>*User Material</code> and <code>*Depvar</code> blocks.</p>
 <p>For other memory models, supply a compatible CM or YP routine with the
 correct backstress count and property layout. <code>LV</code> and <code>CVn</code> use Abaqus
 combined hardening. Their generated material cards specify <code>*Density</code> as

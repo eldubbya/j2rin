@@ -631,13 +631,6 @@ constants, 28 state variables and two user output variables. Use elements with
 three direct stress components and either one or three shear components.
 The routine uses Windows paths for its diagnostic logs.
 
-**Match the material definition to the source file.** The repository’s
-`cm2.f90` expects `Do` and `Dinf`. The `numerical/CM.f90` file in the
-[coupon archive](https://doi.org/10.5281/zenodo.22087404) uses `ainf` and
-`binf` in those positions and requires 33 state variables. Regenerate the
-material definition if you switch routines. Do not reuse the same
-`*User Material` and `*Depvar` blocks.
-
 For other memory models, supply a compatible CM or YP routine with the
 correct backstress count and property layout. `LV` and `CVn` use Abaqus
 combined hardening. Their generated material cards specify `*Density` as
