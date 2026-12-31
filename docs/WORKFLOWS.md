@@ -34,69 +34,69 @@ current working directory.
 
 ## Reproduce the cyclic fit
 
-The [README figure](../README.md#j2rin) shows the full `CM2` model with
-plastic strain memory fitted to a coupon from the flat wall of an ASTM A500
-Grade C hollow structural section. Run the commands from the source root.
+The [README figure](../README.md#j2rin) shows a `CM2` calibration to a
+smooth round coupon machined along the rolling direction of an ASTM A992
+W30×148 flange. Five cycles at each nominal engineering strain amplitude
+of ±1%, ±2%, ±3% and ±4% illustrate the amplitude dependence of cyclic
+hardening. `CM2` combines two backstress components with plastic strain memory.
 
-Download `archive.zip` from [Morrison and Wilson, version 1](https://doi.org/10.5281/zenodo.22087404)
-([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Extract
-`experimental/data/MC-W/5x5x38-NHT/SRC37.csv` to `examples/hss/SRC37.csv`.
-The [history controls](../examples/hss/controls.jsonc) retain ramps 0 through
-15, covering two cycles each at nominal amplitudes of ±1%, ±2%, ±3% and ±4%.
-Ramp 16 begins a separate excursion to over 10% tensile strain.
-
-### Inspect the sampling
-
-```sh
-j2rin sample --no-project -df HSS -dfp examples/hss -mknb CM2 -hk SRC37 --controls examples/hss/controls.jsonc
-```
-
-Open `out/HSS/sampling dsd=1.pdf`. Each page overlays the retained points
-on one cycle of the interpolated measurements. Check the reversals and the
-transition from elastic to plastic loading. This command uses the model key
-to select history controls and runs no material simulation.
+Run the commands from the source root. Both inputs are in `examples/a992/`.
+The file `CP8.csv` contains all 1,248 points used for calibration. Keep
+`--no_sample` in both commands to avoid sampling the history a second time.
 
 ### Replay the fitted response
 
-Use `-px .fitted` to select `parameters.fitted` from the
-[example file](../examples/hss/fit.jsonc). This generates the standard PDF
-report and exports the aligned curves without running the optimizer.
+Use `-px .fitted` to select `parameters.fitted` in
+[`fit.jsonc`](../examples/a992/fit.jsonc). This generates a PDF report
+and exports the aligned curves without running the optimizer.
 
 ```sh
-j2rin evaluate material --plot --no-project -df HSS -dfp examples/hss -mknb CM2 -hk SRC37 -pf examples/hss/fit.jsonc -px .fitted --controls examples/hss/controls.jsonc --write_curves
+j2rin evaluate material --plot --no-project -df A992 -dfp examples/a992 -mknb CM2 -hk CP8 -pf examples/a992/fit.jsonc -px .fitted --no_sample --write_curves
 ```
 
-Find the PDF and CSV in `out/HSS/NLK2pq_NLIpq/_figs/`. The PDF contains
-a parameter summary and a stress–strain overlay with strain as a fraction.
-The README figure shows the same fitted response against strain in percent
-and against elapsed time.
+Find the report and CSV in `out/A992/NLK2pq_NLIpq/_figs/`. The dimensionless
+[material error](#interpret-material-errors) should be about **0.02204**.
+This measures agreement with the calibration history. Use a separate history
+to assess predictive accuracy.
 
-Expect a warning about the first observation (strain −0.000017, stress
-−0.320028 ksi). Simulation and scoring start at zero. The CSV preserves
-the measured stress in `s.exp`, so its first three entries are
-`0,-0.320028,0`.
-
-The dimensionless [material error](#interpret-material-errors) is **0.01731**.
-Across the 492 resampled points, the mean and maximum absolute differences
-between the recorded and simulated stress are **0.94 ksi** and **5.49 ksi**.
-These are calibration results. Use a separate history to assess predictive
-accuracy.
+Expect a warning about the first observation (strain −0.00000362, stress
+1.17 ksi). The simulation and scoring start at zero. The exported `s.exp`
+column retains the measured initial stress.
 
 ### Repeat the optimization
 
-The same file contains starting values in `parameters`, active coefficients
-in `switches` and physical bounds in `boundaries`. The fit estimates 18 scalar
-coefficients using L-BFGS-B and central differences. Young’s modulus (`E`)
-is fixed at 28,500 ksi and Poisson’s ratio (`nu`) at 0.3.
+The starting values in `parameters` come from the eight-coupon A992
+calibration by Wilson and Morrison. This example refits 18 coefficients
+to `CP8` alone using L-BFGS-B and central differences. The `switches` and
+`boundaries` entries specify which coefficients vary and their bounds.
+Young’s modulus (`E`) is fixed at 28,500 ksi and Poisson’s ratio (`nu`) at 0.3.
 
 ```sh
-j2rin calibrate material --no-project -df HSS -dfp examples/hss -mknb CM2 -hk SRC37 -pf examples/hss/fit.jsonc --fit-settings examples/hss/fit.jsonc --controls examples/hss/controls.jsonc -md lbfgsb --central_diff --eps 1e-7 --gtol 1e-6 -ftol 1e-11
+j2rin calibrate material --no-project -df A992 -dfp examples/a992 -mknb CM2 -hk CP8 -pf examples/a992/fit.jsonc --fit-settings examples/a992/fit.jsonc --no_sample -md lbfgsb --central_diff --eps 1e-7 --gtol 1e-6 -ftol 1e-11
 ```
 
-Open the timestamped directory under `out/HSS/NLK2pq_NLIpq/lbfgsb/` and
-check `parameters.json` for convergence and the final objective. Four fitted
-coefficients reached their bounds. Compare the response and objective when
-repeating the fit, since similar curves can come from different coefficients.
+Open the timestamped directory under `out/A992/NLK2pq_NLIpq/lbfgsb/` and
+check `parameters.json` for convergence and the final objective. Compare
+the response and objective when repeating the fit, since similar curves
+can come from different coefficients.
+
+### Coupon data and figure
+
+The measurements are adapted from Lucas Wilson and Machel Morrison,
+*ASTM A992 structural steel under monotonic and cyclic loading*, coupon `CP8`
+([Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/)).
+
+Assuming uniform deformation, engineering strain `e_eng` and engineering
+stress `s_eng` were converted to true strain `e = ln(1 + e_eng)` and true
+stress `s = s_eng (1 + e_eng)` in ksi. The [default sampling procedure](#sampling-measured-ramps)
+was applied to the converted record with the simulation limited to ramps
+`r` = 0 through 39. This excludes the terminal loading sequence.
+
+The blue curves include all 20 cycles. The left panel plots true strain
+in percent and shows selected measurements from the first and fifth cycles
+of each block. The right panel shows five measurements per ramp plus the
+initial point. Each ramp spans half a cycle, with position along the ramp
+proportional to the change in true strain.
 
 ## Project files
 
@@ -242,6 +242,19 @@ below 0.9 percentage points. The first point, extremes, duplicate indices and
 reversal proximity affect the final count. `-d` sets `dsd` (default 1).
 `-ns` or `--no_sample` bypasses measured-history resampling. Time handling,
 simulation cutoffs and scoring masks still apply.
+
+### Inspect the sampling
+
+To see the effect of resampling an existing grid, use the included `CP8` file.
+
+```sh
+j2rin sample --no-project -df A992 -dfp examples/a992 -mknb CM2 -hk CP8
+```
+
+Open `out/A992/sampling dsd=1.pdf` to compare the new points with the input
+curves near reversals and the onset of plastic flow. This command leaves
+the CSV unchanged. The [cyclic fit](#reproduce-the-cyclic-fit) uses the
+original CSV grid directly.
 
 ### History controls
 

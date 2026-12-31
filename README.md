@@ -5,21 +5,24 @@ strain histories. The Python package calibrates J2 plasticity models against
 one or more experiments, with optional weights for individual loading ramps.
 The suffix `rin` stands for *rate independent*.
 
-## Cyclic response of structural steel
+## Cyclic hardening of ASTM A992 steel
 
-[![True stress plotted against strain and time for eight cycles of increasing amplitude. The CM2 response is superimposed on measurements from coupon SRC37.](docs/cyclic-fit.svg)](docs/cyclic-fit.pdf)
+[![Measured and fitted true stress versus true strain and cycle count for ASTM A992 coupon CP8. Tensile and compressive stress magnitudes increase over four blocks of five cycles.](docs/cyclic-fit.svg)](docs/cyclic-fit.pdf)
 
-The `CM2` model combines two backstress components with plastic strain memory.
-The calibration used 492 resampled points from coupon `SRC37`, cut from
-the flat wall of an ASTM A500 Grade C hollow structural section.
+Coupon `CP8`, machined from the flange of a W30×148 section, underwent five
+cycles at each nominal engineering strain amplitude of ±1%, ±2%, ±3% and ±4%.
+At the fifth tensile reversal of each block, the measured true stress was
+63.8, 71.9, 78.0 and 82.2 ksi, respectively.
 
-The fit covers two cycles at each nominal strain amplitude of ±1%, ±2%, ±3%
-and ±4%. Young’s modulus was fixed at 28,500 ksi and Poisson’s ratio at 0.3.
+The `CM2` model uses two backstress components and plastic strain memory to
+represent amplitude-dependent cyclic hardening. The blue curves show the fit
+to all 1,248 sampled points. White markers show selected measurements.
 
-[Reproduce the calibration](docs/WORKFLOWS.md#reproduce-the-cyclic-fit) · [Model parameters](examples/hss/fit.jsonc) · [Figure PDF](docs/cyclic-fit.pdf)
+[Reproduce the calibration](docs/WORKFLOWS.md#reproduce-the-cyclic-fit) · [Coupon data](examples/a992/CP8.csv) · [Model parameters](examples/a992/fit.jsonc) · [Figure PDF](docs/cyclic-fit.pdf)
 
-Measurements sampled from [Morrison and Wilson (2026)](https://doi.org/10.5281/zenodo.22087404)
-under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Measurements adapted from Lucas Wilson and Machel Morrison,
+*ASTM A992 structural steel under monotonic and cyclic loading*
+([ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/)).
 
 ## Installation
 
@@ -195,9 +198,9 @@ and a compatible UMAT. For `CM2`, use [`abaqus/cm2.f90`](abaqus/cm2.f90).
 Please cite the [software version](CHANGELOG.md) used in your work.
 GitHub’s **Cite this repository** menu uses [`CITATION.cff`](CITATION.cff).
 
-The following study compares structural steel component experiments with
-finite-element simulations. Its data and results are separate from the
-`SRC37` coupon calibration shown above.
+The following study compares experiments on structural steel components
+with finite-element simulations. The example above calibrates `CM2` to `CP8`
+alone. The study used multiple coupon histories for calibration.
 
 Wilson, L., and Morrison, M. (2024).
 [A Critical Evaluation of Some Constitutive Models for Finite-Element Simulation of Structural Steel Components](https://doi.org/10.1061/JENMDT.EMENG-7249).
@@ -208,5 +211,5 @@ Wilson, L., and Morrison, M. (2024).
 
 No software license has been designated for `j2rin` or the accompanying UMAT.
 For permission to reuse the software, [contact the author](mailto:generic.ravine674@passmail.net).
-The experimental measurements in the cyclic response figure are available
-under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The `CP8` data are adapted from a database available under the
+[Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/).
