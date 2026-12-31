@@ -185,12 +185,11 @@ for stress–strain histories or `j2rin evaluate component` for force–displace
 curves. Add `--plot` for a PDF report, `--write_curves` for aligned CSV
 files, or both. Append `--help` to a command for its options.
 
-The [component workflow](docs/WORKFLOWS.md#component-replay-and-calibration)
-reads exported displacement and reaction force histories from CSV files
-without launching Abaqus. Running a new analysis requires a licensed Abaqus
-installation and [compatible input files](docs/WORKFLOWS.md#abaqus-input-requirements).
-For `CM2`, the GitHub repository includes an [Abaqus/Standard UMAT](abaqus/cm2.f90).
-Copy it alongside the `.inp` files in the model’s template directory.
+You can [evaluate component results from CSV files](docs/WORKFLOWS.md#component-replay-and-calibration)
+without Abaqus. New analyses require a licensed Abaqus/Standard installation,
+material parameters and [one `.inp` file per specimen](docs/WORKFLOWS.md#abaqus-input-requirements).
+Models with plastic strain memory also require a configured Fortran compiler
+and a compatible UMAT. For `CM2`, use [`abaqus/cm2.f90`](abaqus/cm2.f90).
 
 ## Citation and related research
 

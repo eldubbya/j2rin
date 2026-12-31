@@ -1722,64 +1722,32 @@ score columns stay the same.
 Coverage checks cannot certify that reversals refer to the same physical
 events. Inspect the curves and the job status, even for a zero score.</p>
 <h3 id="abaqus-input-requirements">Abaqus input requirements</h3>
-<p>CSV replay needs no Abaqus installation. For a new job, supply a trusted
-Abaqus input deck (the text <code>.inp</code> file containing the mesh, sections,
-constraints, step and output requests). The model key expands in
-<code>template_dir</code>. Use one <code>*&lt;specimen&gt;.inp</code> per selected specimen and a
-separate work directory for each independent run. For memory models, place
-exactly one compatible <code>.for</code> or <code>.f90</code> source file in the template directory.</p>
-<p>For <code>CM2</code>, copy <code>abaqus/cm2.f90</code> from the GitHub repository into the same
-directory as the input decks. With <code>&quot;template_dir&quot;: &quot;templates/{mknb}&quot;</code>,
-this is <code>templates/NLK2pq_NLIpq/</code>. The Python distributions omit the Fortran
-source. Abaqus/Standard needs a configured Fortran compiler to build it.</p>
-<p>The supplied UMAT uses two backstresses. The input writer supplies 20 material
-constants, 28 state variables and two user output variables. Use elements with
-three direct stress components and either one or three shear components.
-The routine uses Windows paths for its diagnostic logs.</p>
-<p>For other memory models, supply a compatible CM or YP routine with the
-correct backstress count and property layout. <code>LV</code> and <code>CVn</code> use Abaqus
-combined hardening. Their generated material cards specify <code>*Density</code> as
-<code>2.836e-04</code>. Verify the unit system before using density-dependent loads.
-The input writer has no mapping for <code>LK</code>.</p>
+<p>For <code>j2rin evaluate component --run</code> and component calibration, put <code>abaqus</code>
+on <code>PATH</code>. Set <code>abaqus_set</code> to the assembly node set or <code>INSTANCE.SET</code>
+carrying the reaction force. All nodes in the set must share the same
+<code>U2</code> displacement. Each frame must contain nodal field outputs <code>U</code> and
+<code>RF</code> for that set.</p>
+<p><strong>New analyses</strong> require a licensed Abaqus/Standard installation and material
+parameters supplied through <code>-pf</code> or a dataset preset.</p>
 <ul>
-<li>Use one material, a single named <code>*Amplitude,</code> and a single <code>*Step,</code>.
-The writer replaces the material data, amplitude values and static step
-settings in a copy, using <code>nlgeom=YES</code>. Preserve the <code>**</code> comment separators
-after the material and static step data.</li>
-<li>The amplitude starts at zero, passes through the displacement at the start
-of each new ramp and ends at the last measured displacement. <code>symmetry</code>
-halves these prescribed displacements.</li>
-<li>Apply the amplitude to axial displacement with a unit multiplier. For
-example, <code>*Boundary, amplitude=PullHistory</code> followed by
-<code>Set-LoadingEdge, 2, 2, 1.</code> directly prescribes U2 on that edge.
-The template defines the restraints and connects the amplitude to the
-boundary. The program leaves those definitions in place.</li>
-<li>For generalized axisymmetric elements such as <code>CGAX8R</code>, twist uses
-<a href="https://docs.software.vt.edu/abaqusv2026/English/SIMACAEELMRefMap/simaelm-r-axisymelem.htm">degree of freedom 5</a>.
-Check that the restraints remove rigid rotation while allowing the intended
-deformation. Inspect the job diagnostics for inactive degrees of freedom
-and singularities even if the analysis completes.</li>
-<li>Set <code>abaqus_set</code> to the assembly node set or <code>INSTANCE.SET</code> carrying
-the reaction. Request nodal <strong>field</strong> outputs <code>U</code> and <code>RF</code>. The reader takes
-U2 from the first node and sums RF2 over the set. Verify uniform U2 and
-use only the nodes that carry the reaction. If a coupling transfers the
-load to a reference point, check the output on that point.</li>
-<li>For a new job supply <code>-pf</code> or a material preset for the dataset and model.
-The command saves the coefficients after scoring the new curves.
-<code>--field_output</code> replaces the entire block from <code>** OUTPUT REQUESTS</code>
-through <code>*End Step</code> in the working copy. To retain custom requests,
-include the required nodal fields in the template and omit this flag.</li>
-<li>With <code>&quot;read_existing_odbs&quot;: true</code>, <code>--run</code> uses Abaqus to extract existing
-databases. This mode rejects <code>-pf</code> and <code>--field_output</code> and leaves any
-saved parameter record intact. Verify the original inputs separately
-before attributing these curves to a saved fit. New jobs and extractions fail if the
-expected output still has the previous file identity, size and timestamp.</li>
-<li>The YP serializer checks array sizes and coefficient order. Some external
-routines set a bounding modulus <code>Hbsurf</code> or a separate reversal rate
-<code>b_short</code> in the source. Recognized declarations produce a warning.
-The Python model uses a flat plateau and the same <code>b_st</code> through the short stage. Compare
-the equations and units before using one fit with a different routine.</li>
+<li><strong>Input decks.</strong> Place one deck per specimen in <code>template_dir</code>. For
+<code>sample.csv</code>, exactly one filename must end in <code>sample.inp</code>. If the
+path contains <code>{mknb}</code>, use the expanded model key (<code>NLK2pq_NLIpq</code> for <code>CM2</code>).</li>
+<li><strong>Material and step.</strong> Include one <code>*Material,</code> block and one <code>*Step,</code>
+with <code>*Static</code>. Put a <code>**</code> comment line after the material data and
+another after the static step data.</li>
+<li><strong>Loading.</strong> Define one named <code>*Amplitude,</code> and apply it to the <code>U2</code>
+displacement boundary condition with a multiplier of <code>1.0</code>.</li>
+<li><strong>Output.</strong> If you use <code>--field_output</code> to generate the field requests,
+delimit the output block with <code>** OUTPUT REQUESTS</code> and <code>*End Step</code>.</li>
+<li><strong>Memory models.</strong> Configure a Fortran compiler for Abaqus and place
+exactly one compatible <code>.for</code> or <code>.f90</code> UMAT in <code>template_dir</code>. For
+<code>CM2</code>, use <code>abaqus/cm2.f90</code> with elements that have three direct and
+either one or three shear stress components.</li>
 </ul>
+<p><strong>Existing output databases</strong> require <code>&quot;read_existing_odbs&quot;: true</code> and one
+<code>&lt;specimen&gt;&lt;job_file_suffix&gt;.odb</code> per specimen in <code>-sd</code>. Run
+<code>j2rin evaluate component --run</code> without <code>-pf</code> or <code>--field_output</code>.</p>
 <h3 id="component-and-nested-calibration">Component and nested calibration</h3>
 <p>Each calibration trial requires a new parameter-dependent response.
 Disable <code>read_existing_odbs</code> for <code>j2rin calibrate</code>. The optional component fields
