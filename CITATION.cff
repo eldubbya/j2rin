@@ -11,6 +11,9 @@ keywords:
   - J2 plasticity
   - cyclic plasticity
   - constitutive modeling
+  - kinematic hardening
+  - isotropic hardening
   - material calibration
+  - parameter optimization
   - computational mechanics
-  - parameter identifiability
+  - Abaqus UMAT

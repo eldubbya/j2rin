@@ -409,7 +409,7 @@ j2rin calibrate material -df synthetic -mknb LK -md nm -ns -xtol 1e-10 -ftol 1e-
 <h2 class="label">Usage</h2>
 <pre><code class="language-sh">j2rin calibrate material --data_folder_name STR --mknb STR --method CHOICE [OPTIONS]</code></pre>
 <h2 class="label">Example</h2>
-<pre><code class="language-sh">j2rin calibrate material --no-project -df synthetic -dfp examples -mknb LK -hk tension -ns -pf examples/fit.jsonc --fit-settings examples/fit.jsonc -md nm</code></pre>
+<pre><code class="language-sh">j2rin calibrate material --no-project -df synthetic -dfp examples/tension -mknb LK -hk tension -ns -pf examples/tension/fit.jsonc --fit-settings examples/tension/fit.jsonc -md nm</code></pre>
 <section class="help-panel" id="calibrate-material-group-data-and-model">
 <h2 class="panel-title">Data and model</h2>
 <ul class="parameters-list">
@@ -902,7 +902,7 @@ j2rin calibrate material -df synthetic -mknb LK -md nm -ns -xtol 1e-10 -ftol 1e-
 <h2 class="label">Usage</h2>
 <pre><code class="language-sh">j2rin evaluate material --data_folder_name STR --mknb STR [OPTIONS]</code></pre>
 <h2 class="label">Example from the checkout</h2>
-<pre><code class="language-sh">j2rin evaluate material --no-project -df synthetic -dfp examples -mknb LK -hk tension -ns -pf examples/fit.jsonc --plot</code></pre>
+<pre><code class="language-sh">j2rin evaluate material --no-project -df synthetic -dfp examples/tension -mknb LK -hk tension -ns -pf examples/tension/fit.jsonc --plot</code></pre>
 <section class="help-panel" id="evaluate-material-group-data-and-model">
 <h2 class="panel-title">Data and model</h2>
 <ul class="parameters-list">
@@ -1049,7 +1049,7 @@ j2rin calibrate material -df synthetic -mknb LK -md nm -ns -xtol 1e-10 -ftol 1e-
 <h2 class="label">Usage</h2>
 <pre><code class="language-sh">j2rin sample --data_folder_name STR --mknb STR [OPTIONS]</code></pre>
 <h2 class="label">Example from the checkout</h2>
-<pre><code class="language-sh">j2rin sample --no-project -df synthetic -dfp examples -mknb LK -hk tension</code></pre>
+<pre><code class="language-sh">j2rin sample --no-project -df synthetic -dfp examples/tension -mknb LK -hk tension</code></pre>
 <section class="help-panel" id="sample-group-data-and-model">
 <h2 class="panel-title">Data and model</h2>
 <ul class="parameters-list">
@@ -1467,7 +1467,8 @@ switches and bounds when removing a coefficient. Keep descriptive fields under
 <code>_meta</code> inside each parameter record. See
 <a href="#benchmarks-response-py"><code>response.py</code></a> for examples of four model families.</p>
 <a class="next" href="#define-a-fit-and-run-it">Define a fit and run it<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-<article class="guide" id="define-a-fit-and-run-it"><div class="crumb">Workflow guide</div><h1>Define a fit and run it</h1><p><a href="#examples-fit-jsonc"><code>fit.jsonc</code></a> defines the material coefficients in
+<article class="guide" id="define-a-fit-and-run-it"><div class="crumb">Workflow guide</div><h1>Define a fit and run it</h1><p>In the tension example, <a href="#examples-tension-fit-jsonc"><code>fit.jsonc</code></a>
+defines the material coefficients in
 <code>parameters</code>, a Boolean <code>switches</code> mapping and physical <code>boundaries</code>.
 Use <code>-px .fitted</code> to select <code>parameters.fitted</code> in the
 <a href="#replay-the-fitted-response">cyclic example</a>. Supply starting values with
@@ -1494,7 +1495,7 @@ at zero. Two open sides use that half-width about the initial value. The
 reference remains fixed and imposes no extra limit. <code>--no_scale</code> keeps
 physical coordinates.</p>
 <p>From the source root, run</p>
-<pre><code class="language-sh">j2rin calibrate material --no-project -df synthetic -dfp examples -mknb LK -pf examples/fit.jsonc --fit-settings examples/fit.jsonc -hk tension -ns -md nm -xtol 1e-10 -ftol 1e-12
+<pre><code class="language-sh">j2rin calibrate material --no-project -df synthetic -dfp examples/tension -mknb LK -pf examples/tension/fit.jsonc --fit-settings examples/tension/fit.jsonc -hk tension -ns -md nm -xtol 1e-10 -ftol 1e-12
 </code></pre>
 <p>For the analytical tension example, the expected stress at 1% strain is
 48.30508475 ksi. Starting at 600 ksi, the free modulus should approach
@@ -1758,7 +1759,7 @@ and the material dataset. <code>-dfp</code> changes only the material history di
 <p>The calibration help examples assume a configured Abaqus study. Supply
 your own <code>cv2.jsonc</code> with <code>CV2</code> parameters, switches and bounds, and replace
 the replay example’s paths and node set in <code>specimens.jsonc</code> with values for
-your model. The supplied <code>examples/fit.jsonc</code> is for <code>LK</code>.</p>
+your model. The supplied <code>examples/tension/fit.jsonc</code> is for <code>LK</code>.</p>
 <ul>
 <li><code>j2rin calibrate component</code> minimizes the RMS of specimen force errors. <code>-hk</code> and
 <code>-hko</code> include or omit exact component specimen names after configured exclusions.
@@ -1835,7 +1836,7 @@ optimizer message even if output files exist. Use <code>--help</code> on the rel
 command for all option names, accepted values and defaults.</li>
 </ul>
 <a class="next" href="#reference-files">Example and source files<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-<article class="guide" id="reference-files"><div class="crumb">Workflow guide</div><h1>Example and source files</h1><h3 id="examples-fit-jsonc">examples/fit.jsonc</h3><pre><code>{
+<article class="guide" id="reference-files"><div class="crumb">Workflow guide</div><h1>Example and source files</h1><h3 id="examples-tension-fit-jsonc">examples/tension/fit.jsonc</h3><pre><code>{
   // Calibrate the linear kinematic model on synthetic tension data in ksi.
   &quot;parameters&quot;: {&quot;E&quot;: 28500.0, &quot;nu&quot;: 0.3, &quot;syo&quot;: 40.0, &quot;C&quot;: 600.0},
   // Select this alternative starting point with -px .reference.

@@ -4,7 +4,7 @@ exclude j2rin.jsonc j2rin.toml materials.json materials.jsonc controls.jsonc com
 include CHANGELOG.md CITATION.cff
 include src/calibrate.py src/evaluate.py src/sampling.py
 include src/j2rin/py.typed
-include examples/fit.jsonc examples/tension.csv
+include examples/tension/fit.jsonc examples/tension/tension.csv
 include examples/hss/fit.jsonc examples/hss/controls.jsonc
 include docs/WORKFLOWS.md docs/cyclic-fit.svg docs/cyclic-fit.pdf
 include docs/index.html

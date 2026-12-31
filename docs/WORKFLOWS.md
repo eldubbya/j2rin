@@ -312,7 +312,8 @@ switches and bounds when removing a coefficient. Keep descriptive fields under
 
 ## Define a fit and run it
 
-[`fit.jsonc`](../examples/fit.jsonc) defines the material coefficients in
+In the tension example, [`fit.jsonc`](../examples/tension/fit.jsonc)
+defines the material coefficients in
 `parameters`, a Boolean `switches` mapping and physical `boundaries`.
 Use `-px .fitted` to select `parameters.fitted` in the
 [cyclic example](#replay-the-fitted-response). Supply starting values with
@@ -346,7 +347,7 @@ physical coordinates.
 From the source root, run
 
 ```sh
-j2rin calibrate material --no-project -df synthetic -dfp examples -mknb LK -pf examples/fit.jsonc --fit-settings examples/fit.jsonc -hk tension -ns -md nm -xtol 1e-10 -ftol 1e-12
+j2rin calibrate material --no-project -df synthetic -dfp examples/tension -mknb LK -pf examples/tension/fit.jsonc --fit-settings examples/tension/fit.jsonc -hk tension -ns -md nm -xtol 1e-10 -ftol 1e-12
 ```
 
 For the analytical tension example, the expected stress at 1% strain is
@@ -654,7 +655,7 @@ and the material dataset. `-dfp` changes only the material history directory.
 The calibration help examples assume a configured Abaqus study. Supply
 your own `cv2.jsonc` with `CV2` parameters, switches and bounds, and replace
 the replay example’s paths and node set in `specimens.jsonc` with values for
-your model. The supplied `examples/fit.jsonc` is for `LK`.
+your model. The supplied `examples/tension/fit.jsonc` is for `LK`.
 
 - `j2rin calibrate component` minimizes the RMS of specimen force errors. `-hk` and
   `-hko` include or omit exact component specimen names after configured exclusions.

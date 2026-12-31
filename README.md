@@ -126,8 +126,8 @@ with `--no-project`.
 ## Prepare experimental data
 
 Use one CSV per specimen, with a header and at least two numeric rows in
-acquisition order. The first four observations in the [example file](examples/tension.csv)
-illustrate the short column names.
+acquisition order. The first four observations in
+[`tension.csv`](examples/tension/tension.csv) illustrate the short column names.
 
 ```csv
 e,s,r

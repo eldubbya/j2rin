@@ -32,9 +32,11 @@ LOG_DIRECTORY = "_logs"
 FIGURE_DIRECTORY = "_figs"
 CONSOLE_LOG = "console.log"
 WRAPPER_LOG = "wrapper.log"
-EXAMPLE_DIRECTORY = Path("examples")
+EXAMPLE_DIRECTORY = Path("examples") / "tension"
 EXAMPLE_PARAMETERS = (EXAMPLE_DIRECTORY / "fit.jsonc").as_posix()
-EXAMPLE_INPUTS = f"--no-project -df synthetic -dfp {EXAMPLE_DIRECTORY} -mknb LK -hk tension"
+EXAMPLE_INPUTS = (
+    f"--no-project -df synthetic -dfp {EXAMPLE_DIRECTORY.as_posix()} -mknb LK -hk tension"
+)
 EXAMPLE_SIMULATION = f"{EXAMPLE_INPUTS} -ns -pf {EXAMPLE_PARAMETERS}"
 
 # Command-line aliases
