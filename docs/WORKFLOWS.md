@@ -34,11 +34,12 @@ current working directory.
 
 ## Reproduce the cyclic fit
 
-The [README figure](../README.md#j2rin) shows a `CM2` calibration to a
+The [README figure](../README.md#j2rin) shows a `YPB2` calibration to a
 smooth round coupon machined along the rolling direction of an ASTM A992
 W30×148 flange. Five cycles at each nominal engineering strain amplitude
 of ±1%, ±2%, ±3% and ±4% illustrate the amplitude dependence of cyclic
-hardening. `CM2` combines two backstress components with plastic strain memory.
+hardening. `YPB2` represents the initial yield plateau, then models cyclic
+hardening with two backstress components and plastic strain memory.
 
 Run the commands from the source root. Both inputs are in `examples/a992/`.
 The file `CP8.csv` contains all 1,248 points used for calibration. Keep
@@ -51,11 +52,11 @@ Use `-px .fitted` to select `parameters.fitted` in
 and exports the aligned curves without running the optimizer.
 
 ```sh
-j2rin evaluate material --plot --no-project -df A992 -dfp examples/a992 -mknb CM2 -hk CP8 -pf examples/a992/fit.jsonc -px .fitted --no_sample --write_curves
+j2rin evaluate material --plot --no-project -df A992 -dfp examples/a992 -mknb YPB2 -hk CP8 -pf examples/a992/fit.jsonc -px .fitted --no_sample --write_curves
 ```
 
-Find the report and CSV in `out/A992/NLK2pq_NLIpq/_figs/`. The dimensionless
-[material error](#interpret-material-errors) should be about **0.02204**.
+Find the report and CSV in `out/A992/NLK2Bpq_NLIpq_YP/_figs/`. The dimensionless
+[material error](#interpret-material-errors) should be about **0.01954**.
 This measures agreement with the calibration history. Use a separate history
 to assess predictive accuracy.
 
@@ -65,17 +66,18 @@ column retains the measured initial stress.
 
 ### Repeat the optimization
 
-The starting values in `parameters` come from the eight-coupon A992
-calibration by Wilson and Morrison. This example refits 18 coefficients
-to `CP8` alone using L-BFGS-B and central differences. The `switches` and
+The starting values in `parameters` are adapted from the eight-coupon A992
+calibration by Wilson and Morrison. This example fits 15 coefficients to
+`CP8` alone using L-BFGS-B and central differences. The `switches` and
 `boundaries` entries specify which coefficients vary and their bounds.
-Young’s modulus (`E`) is fixed at 28,500 ksi and Poisson’s ratio (`nu`) at 0.3.
+Young’s modulus (`E` = 28,550 ksi), Poisson’s ratio (`nu` = 0.3) and the
+short-term softening rate (`b_st` = 900) remain fixed.
 
 ```sh
-j2rin calibrate material --no-project -df A992 -dfp examples/a992 -mknb CM2 -hk CP8 -pf examples/a992/fit.jsonc --fit-settings examples/a992/fit.jsonc --no_sample -md lbfgsb --central_diff --eps 1e-7 --gtol 1e-6 -ftol 1e-11
+j2rin calibrate material --no-project -df A992 -dfp examples/a992 -mknb YPB2 -hk CP8 -pf examples/a992/fit.jsonc --fit-settings examples/a992/fit.jsonc --no_sample -md lbfgsb --central_diff --eps 1e-7 --gtol 1e-6 -ftol 1e-11
 ```
 
-Open the timestamped directory under `out/A992/NLK2pq_NLIpq/lbfgsb/` and
+Open the timestamped directory under `out/A992/NLK2Bpq_NLIpq_YP/lbfgsb/` and
 check `parameters.json` for convergence and the final objective. Compare
 the response and objective when repeating the fit, since similar curves
 can come from different coefficients.
@@ -248,7 +250,7 @@ simulation cutoffs and scoring masks still apply.
 To see the effect of resampling an existing grid, use the included `CP8` file.
 
 ```sh
-j2rin sample --no-project -df A992 -dfp examples/a992 -mknb CM2 -hk CP8
+j2rin sample --no-project -df A992 -dfp examples/a992 -mknb YPB2 -hk CP8
 ```
 
 Open `out/A992/sampling dsd=1.pdf` to compare the new points with the input

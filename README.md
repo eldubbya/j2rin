@@ -7,16 +7,17 @@ The suffix `rin` stands for *rate independent*.
 
 ## Cyclic hardening of ASTM A992 steel
 
-[![Measured and fitted true stress versus true strain and cycle count for ASTM A992 coupon CP8. Tensile and compressive stress magnitudes increase over four blocks of five cycles.](docs/cyclic-fit.svg)](docs/cyclic-fit.pdf)
+[![Measured true stress and YPB2 fit for ASTM A992 coupon CP8 versus true strain and cycle count. An initial yield plateau precedes cyclic hardening over four blocks of five cycles.](docs/cyclic-fit.svg)](docs/cyclic-fit.pdf)
 
 Coupon `CP8`, machined from the flange of a W30×148 section, underwent five
 cycles at each nominal engineering strain amplitude of ±1%, ±2%, ±3% and ±4%.
 At the fifth tensile reversal of each block, the measured true stress was
 63.8, 71.9, 78.0 and 82.2 ksi, respectively.
 
-The `CM2` model uses two backstress components and plastic strain memory to
-represent amplitude-dependent cyclic hardening. The blue curves show the fit
-to all 1,248 sampled points. White markers show selected measurements.
+The `YPB2` model represents the initial yield plateau and uses
+plastic strain memory to capture amplitude-dependent cyclic hardening.
+The blue curves show the fit to all 1,248 sampled points. White markers
+show selected measurements.
 
 [Reproduce the calibration](docs/WORKFLOWS.md#reproduce-the-cyclic-fit) · [Coupon data](examples/a992/CP8.csv) · [Model parameters](examples/a992/fit.jsonc) · [Figure PDF](docs/cyclic-fit.pdf)
 
@@ -166,12 +167,16 @@ for strain-only simulations, ramp detection and ZIP archives.
 | --- | --- |
 | `LK` | Linear kinematic hardening |
 | `LV` | Linear kinematic and nonlinear isotropic hardening |
-| `CV2` | Nonlinear kinematic and isotropic hardening |
-| `CM2` | Kinematic and isotropic hardening with plastic strain memory |
-| `CMA2`, `CMB2` | Reduced forms of the memory-dependent kinematic hardening law |
-| `YP2`, `YPB2` | Memory-dependent hardening with an initial yield plateau |
+| `CVn` | Nonlinear kinematic and isotropic hardening |
+| `CMn` | Kinematic and isotropic hardening with plastic strain memory |
+| `CMAn`, `CMBn` | Reduced forms of the memory-dependent kinematic hardening law |
+| `YPn` | Memory-dependent hardening with an initial yield plateau |
+| `YPBn` | Reduced form of `YPn` with evolving recovery only for the first backstress component |
 
-The numeric suffix specifies the number of backstress components.
+Replace `n` with the number of backstress components. Use a positive integer
+for `CVn`, `CMn`, `CMAn` and `YPn`. Both `CMBn` and `YPBn` require at least two
+components.
+
 The [material parameter guide](docs/WORKFLOWS.md#choose-a-material)
 lists the required coefficients for each model family.
 
@@ -198,14 +203,22 @@ and a compatible UMAT. For `CM2`, use [`abaqus/cm2.f90`](abaqus/cm2.f90).
 Please cite the [software version](CHANGELOG.md) used in your work.
 GitHub’s **Cite this repository** menu uses [`CITATION.cff`](CITATION.cff).
 
-The following study compares experiments on structural steel components
-with finite-element simulations. The example above calibrates `CM2` to `CP8`
-alone. The study used multiple coupon histories for calibration.
+**ASTM A992 structural steel.** The study used multiple coupon histories for
+calibration and compared finite-element simulations with component tests.
+The example above uses `CP8` alone.
 
 Wilson, L., and Morrison, M. (2024).
 [A Critical Evaluation of Some Constitutive Models for Finite-Element Simulation of Structural Steel Components](https://doi.org/10.1061/JENMDT.EMENG-7249).
 *Journal of Engineering Mechanics*, 150(1), 04023107.
 [Experimental data and simulation results on DesignSafe](https://doi.org/10.17603/ds2-gepe-4224)
+
+**Cold-formed hollow structural sections.** The Zenodo dataset includes
+cyclic test histories for 55 specimens, including coupons machined from
+the walls and corners of hollow sections.
+
+Morrison, M., and Wilson, L. (2026).
+[Cyclic Behavior and Constitutive Modeling of Cold-Formed Structural Steel Used in Hollow Structural Sections — Experimental Dataset](https://doi.org/10.5281/zenodo.22087404).
+Version 1. Zenodo.
 
 ## License
 

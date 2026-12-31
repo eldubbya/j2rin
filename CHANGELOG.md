@@ -11,9 +11,9 @@ force–displacement histories.
 - Use `j2rin.simulate` in Python to compute axial stress on a prescribed
   strain grid. The [example study](README.md#example-study-with-j2rin-init)
   uses synthetic tensile data and needs no external solver.
-- [Replay the CM2 fit](docs/WORKFLOWS.md#reproduce-the-cyclic-fit) to 20
+- [Replay the YPB2 fit](docs/WORKFLOWS.md#reproduce-the-cyclic-fit) to 20
   cycles of ASTM A992 coupon `CP8`. The saved fit holds Young’s modulus at
-  28,500 ksi and Poisson’s ratio at 0.3.
+  28,550 ksi and Poisson’s ratio at 0.3.
 - Inspect sampling with `j2rin sample`. Both evaluation commands support
   PDF reports with `--plot` and CSV exports with `--write_curves`.
 - [Evaluate component curves](docs/WORKFLOWS.md#component-replay-and-calibration)

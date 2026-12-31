@@ -43,7 +43,7 @@ jobs:
           j2rin calibrate material --project "$RUNNER_TEMP/study/j2rin.jsonc" -df synthetic -mknb LK -md nm -ns
           j2rin evaluate material --no-project -df synthetic -dfp examples/tension -mknb LK -pf examples/tension/fit.jsonc -hk tension -ns
           j2rin evaluate material --no-project -df synthetic -dfp examples/tension -mknb LK -pf examples/tension/fit.jsonc -hk tension -ns --plot --write_curves
-          j2rin evaluate material --no-project -df A992 -dfp examples/a992 -mknb CM2 -hk CP8 -pf examples/a992/fit.jsonc -px .fitted --no_sample
+          j2rin evaluate material --no-project -df A992 -dfp examples/a992 -mknb YPB2 -hk CP8 -pf examples/a992/fit.jsonc -px .fitted --no_sample
       - run: ruff check src tools benchmarks
       - run: ruff check src --select D
       - run: ruff format --check src tools benchmarks
