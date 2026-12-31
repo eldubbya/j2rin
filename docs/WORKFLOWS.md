@@ -34,9 +34,9 @@ current working directory.
 
 ## Reproduce the cyclic fit
 
-The [README figure](../README.md#j2rin) shows the full `CM2` strain-range
-memory model fitted to a coupon from the flat wall of an ASTM A500 Grade C
-hollow structural section. Run the commands from the source root.
+The [README figure](../README.md#j2rin) shows the full `CM2` model with
+plastic strain memory fitted to a coupon from the flat wall of an ASTM A500
+Grade C hollow structural section. Run the commands from the source root.
 
 Download `archive.zip` from [Morrison and Wilson, version 1](https://doi.org/10.5281/zenodo.22087404)
 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Extract

@@ -9,7 +9,7 @@ The suffix `rin` stands for *rate independent*.
 
 [![True stress plotted against strain and time for eight cycles of increasing amplitude. The CM2 response is superimposed on measurements from coupon SRC37.](docs/cyclic-fit.svg)](docs/cyclic-fit.pdf)
 
-The `CM2` model combines two backstress components with strain-range memory.
+The `CM2` model combines two backstress components with plastic strain memory.
 For coupon `SRC37`, cut from the flat wall of an ASTM A500 Grade C hollow
 structural section, the mean absolute stress difference was **0.94 ksi**
 across the 492 points used for calibration.
@@ -165,7 +165,7 @@ for strain-only simulations, ramp detection and ZIP archives.
 | `LK` | Linear kinematic hardening |
 | `LV` | Linear kinematic and nonlinear isotropic hardening |
 | `CV2` | Nonlinear kinematic and isotropic hardening |
-| `CM2` | Kinematic and isotropic hardening with strain-range memory |
+| `CM2` | Kinematic and isotropic hardening with plastic strain memory |
 | `CMA2`, `CMB2` | Reduced forms of the memory-dependent kinematic hardening law |
 | `YP2`, `YPB2` | Memory-dependent hardening with an initial yield plateau |
 
