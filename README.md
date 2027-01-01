@@ -2,6 +2,8 @@
 
 `j2rin` simulates uniaxial stress responses, calibrates constitutive model parameters, and visualizes predicted and experimental responses for pressure-insensitive materials under prescribed axial strain histories. The name combines $J_2$, the pressure-independent second invariant of deviatoric stress tensor, with `rin` for *rate independent*.
 
+**[Command reference and workflow guide](https://eldubbya.github.io/j2rin/)**
+
 ## Example calibration under cyclic loading
 
 [![ASTM A992 coupon CP8. Measured true stress and the YPB2 fit versus true strain and cycle count, with the engineering strain history below. Ramp spacing is proportional to the strain change.](docs/cyclic-fit.svg)](docs/cyclic-fit.pdf)
@@ -140,7 +142,7 @@ Use a positive integer for `n`. The two B variants require at least two componen
 
 ## Workflows
 
-Browse the [workflow guide](docs/WORKFLOWS.md) on GitHub. For a searchable offline reference, open [`docs/index.html`](docs/index.html) from your local copy in a browser.
+Browse the [workflow guide](docs/WORKFLOWS.md) on GitHub. For a searchable offline reference, open `docs/index.html` from your local copy in a browser.
 
 Choose a calibration strategy after `j2rin calibrate` (`material`, `component`, `hybrid` or `nested`). For any fitted parameter set, use `j2rin evaluate material` for stress–strain histories or `j2rin evaluate component` for force–displacement curves. Add `--plot` for a PDF report, `--write_curves` for aligned CSV files, or both. Append `--help` to a command for its options.
 
