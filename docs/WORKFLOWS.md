@@ -85,9 +85,10 @@ can come from different coefficients.
 
 ### Coupon data and figure
 
-The measurements are adapted from Lucas Wilson and Machel Morrison,
-*ASTM A992 structural steel under monotonic and cyclic loading*, coupon `CP8`
-([Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/)).
+The measurements come from coupon `CP8` in Lucas Wilson and Machel Morrison
+(2024), [Dataset for A Critical Evaluation of Some Constitutive Models for
+Finite-Element Simulation of Structural Steel Components](https://doi.org/10.17603/ds2-gepe-4224),
+DesignSafe-CI ([Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/)).
 
 Assuming uniform deformation, engineering strain `e_eng` and engineering
 stress `s_eng` were converted to true strain `e = ln(1 + e_eng)` and true
@@ -95,11 +96,17 @@ stress `s = s_eng (1 + e_eng)` in ksi. The [default sampling procedure](#samplin
 was applied to the converted record with the simulation limited to ramps
 `r` = 0 through 39. This excludes the terminal loading sequence.
 
-The blue curves include all 20 cycles. The left panel plots true strain
+The blue curves include all 20 cycles. The upper left panel plots true strain
 in percent and shows selected measurements from the first and fifth cycles
-of each block. The right panel shows five measurements per ramp plus the
+of each block. The upper right panel shows five measurements per ramp plus the
 initial point. Each ramp spans half a cycle, with position along the ramp
 proportional to the change in true strain.
+
+The lower panel connects the initial observation and the end of each ramp.
+Engineering strain in percent is `100 × (exp(e) − 1)`. Each ramp index marks
+the start of that ramp. Its width is proportional to the absolute change in
+engineering strain, so all ramps have the same slope magnitude. Horizontal
+distance in this panel does not measure elapsed time.
 
 ## Project files
 
