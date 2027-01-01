@@ -25,9 +25,8 @@ MODEL_ALIAS_MAP = {
     "YP": "NLK{nb}pq_NLIpq_YP",
     "YPB": "NLK{nb}Bpq_NLIpq_YP",
 }
-_SCALAR_PARAMETERS = frozenset(
-    {"E", "syo", "tm", "b", "c", "eta", "Qinf", "Qo", "Rinf", "b_st", "q_tr", "cR"}
-)
+_PLATEAU_PARAMETERS = frozenset({"cR", "b_st", "q_tr"})
+_SCALAR_PARAMETERS = _PLATEAU_PARAMETERS | {"E", "syo", "tm", "b", "c", "eta", "Qinf", "Qo", "Rinf"}
 _EXPANDED_KEY = re.compile(r"(N?LK)([1-9][0-9]*)?([A-Za-z_]*)")
 
 
@@ -130,6 +129,39 @@ def _linear_parameters(p: dict[str, Any]) -> dict[str, Any]:
     if p["C"].size != 1:
         raise ValueError("Linear hardening requires exactly one C value")
     p["go"] = np.zeros(1)
+    return p
+
+
+def _kinematic_only_parameters(p: dict[str, Any]) -> dict[str, Any]:
+    """Keep the initial yield radius fixed while the backstresses evolve."""
+    p["Rinf"] = p["b"] = 0.0
+    return p
+
+
+def _strain_isotropic_parameters(p: dict[str, Any], *, memory_recovery: bool) -> dict[str, Any]:
+    """Use a fixed isotropic target and retain memory growth only for recovery."""
+    p["Qo"] = p["Qinf"] = p.pop("Rinf")
+    if not memory_recovery:
+        p["eta"] = 0.0
+    p["c"] = 0.0
+    return p
+
+
+def _strain_recovery_parameters(p: dict[str, Any]) -> dict[str, Any]:
+    """Hold each recovery target at ginf for all memory radii."""
+    if np.size(p["ginf"]) != np.size(p["C"]):
+        raise ValueError("ginf must have one value per backstress component")
+    p["Do"] = p["Dinf"] = p.pop("ginf")
+    p["cinf"] = np.zeros_like(p["Dinf"])
+    return p
+
+
+def _constant_recovery_parameters(p: dict[str, Any]) -> dict[str, Any]:
+    """Keep each recovery rate at go throughout the long-term YP stage."""
+    if np.size(p["go"]) != np.size(p["C"]):
+        raise ValueError("C and go must have the same nonzero length")
+    p["ginf"] = np.atleast_1d(p["go"]).copy()
+    p["a"] = np.zeros_like(p["ginf"])
     return p
 
 
@@ -359,9 +391,7 @@ class NLKpq_NLIp(NLKpq_NLIpq):
 
     @classmethod
     def _expand(cls, p: dict[str, Any]) -> dict[str, Any]:
-        p["Qo"] = p["Qinf"] = p.pop("Rinf")
-        p["c"] = 0.0
-        return super()._expand(p)
+        return super()._expand(_strain_isotropic_parameters(p, memory_recovery=True))
 
 
 class NLKApq_NLIp(NLKpq_NLIp):
@@ -390,9 +420,7 @@ class NLK_NLIp(NLK_NLIpq):
 
     @classmethod
     def _expand(cls, p: dict[str, Any]) -> dict[str, Any]:
-        p["Qo"] = p["Qinf"] = p.pop("Rinf")
-        p["eta"] = p["c"] = 0.0
-        return super()._expand(p)
+        return super()._expand(_strain_isotropic_parameters(p, memory_recovery=False))
 
 
 class LK_NLIp(NLK_NLIp):
@@ -412,11 +440,42 @@ class NLKp_NLIp(NLKpq_NLIpq):
 
     @classmethod
     def _expand(cls, p: dict[str, Any]) -> dict[str, Any]:
-        p["Do"] = p["Dinf"] = p.pop("ginf")
-        p["cinf"] = np.zeros_like(p["Dinf"])
-        p["Qo"] = p["Qinf"] = p.pop("Rinf")
-        p["eta"] = p["c"] = 0.0
-        return super()._expand(p)
+        p = _strain_recovery_parameters(p)
+        return super()._expand(_strain_isotropic_parameters(p, memory_recovery=False))
+
+
+class NLKp(NLKp_NLIp):
+    """Use strain-dependent recovery with a fixed yield radius.
+
+    Add a limiting recovery rate ``ginf`` and evolution rate ``a`` per
+    backstress component to :class:`NLK`.
+    """
+
+    coefficients = NLKp_NLIp.coefficients - {"Rinf", "b"}
+
+    @classmethod
+    def _expand(cls, p: dict[str, Any]) -> dict[str, Any]:
+        return super()._expand(_kinematic_only_parameters(p))
+
+
+class NLKpq(NLKpq_NLIp):
+    """Use the memory-dependent recovery of :class:`NLKpq_NLIp` with a fixed yield radius."""
+
+    coefficients = NLKpq_NLIp.coefficients - {"Rinf", "b"}
+
+    @classmethod
+    def _expand(cls, p: dict[str, Any]) -> dict[str, Any]:
+        return super()._expand(_kinematic_only_parameters(p))
+
+
+class NLKp_NLIpq(NLKpq_NLIpq):
+    """Combine the recovery of :class:`NLKp` with memory-dependent isotropic hardening."""
+
+    coefficients = NLK_NLIpq.coefficients | {"ginf", "a"}
+
+    @classmethod
+    def _expand(cls, p: dict[str, Any]) -> dict[str, Any]:
+        return super()._expand(_strain_recovery_parameters(p))
 
 
 class NLKpq_NLIpq_YP(NLKpq_NLIpq):
@@ -426,7 +485,7 @@ class NLKpq_NLIpq_YP(NLKpq_NLIpq):
     ``q_tr`` in plastic strain units to :class:`NLKpq_NLIpq`.
     """
 
-    coefficients = NLKpq_NLIpq.coefficients | {"cR", "b_st", "q_tr"}
+    coefficients = NLKpq_NLIpq.coefficients | _PLATEAU_PARAMETERS
 
     def __init__(self, params: dict[str, Any]) -> None:
         """Set the plateau contraction limit relative to the initial yield radius."""
@@ -436,6 +495,57 @@ class NLKpq_NLIpq_YP(NLKpq_NLIpq):
         self.q_tr = float(self.params["q_tr"])
         self.alpha_gamma_st = self.alpha_gamma0.copy()
         self.Rinf_st = -self.cR * self.kapo
+
+
+class NLKpq_NLIp_YP(NLKpq_NLIpq_YP):
+    """Use the yield plateau followed by the hardening of :class:`NLKpq_NLIp`."""
+
+    coefficients = NLKpq_NLIp.coefficients | _PLATEAU_PARAMETERS
+
+    @classmethod
+    def _expand(cls, p: dict[str, Any]) -> dict[str, Any]:
+        return super()._expand(_strain_isotropic_parameters(p, memory_recovery=True))
+
+
+class NLKp_NLIp_YP(NLKpq_NLIpq_YP):
+    """Use the yield plateau followed by the hardening of :class:`NLKp_NLIp`."""
+
+    coefficients = NLKp_NLIp.coefficients | _PLATEAU_PARAMETERS
+
+    @classmethod
+    def _expand(cls, p: dict[str, Any]) -> dict[str, Any]:
+        p = _strain_recovery_parameters(p)
+        return super()._expand(_strain_isotropic_parameters(p, memory_recovery=False))
+
+
+class NLK_NLIp_YP(NLKp_NLIp_YP):
+    """Use the yield plateau followed by the hardening of :class:`NLK_NLIp`."""
+
+    coefficients = NLK_NLIp.coefficients | _PLATEAU_PARAMETERS
+
+    @classmethod
+    def _expand(cls, p: dict[str, Any]) -> dict[str, Any]:
+        return super()._expand(_constant_recovery_parameters(p))
+
+
+class NLKp_NLIpq_YP(NLKpq_NLIpq_YP):
+    """Use the yield plateau followed by the hardening of :class:`NLKp_NLIpq`."""
+
+    coefficients = NLKp_NLIpq.coefficients | _PLATEAU_PARAMETERS
+
+    @classmethod
+    def _expand(cls, p: dict[str, Any]) -> dict[str, Any]:
+        return super()._expand(_strain_recovery_parameters(p))
+
+
+class NLK_NLIpq_YP(NLKp_NLIpq_YP):
+    """Use the yield plateau followed by the hardening of :class:`NLK_NLIpq`."""
+
+    coefficients = NLK_NLIpq.coefficients | _PLATEAU_PARAMETERS
+
+    @classmethod
+    def _expand(cls, p: dict[str, Any]) -> dict[str, Any]:
+        return super()._expand(_constant_recovery_parameters(p))
 
 
 class NLKBpq_NLIpq_YP(NLKpq_NLIpq_YP):
@@ -456,13 +566,21 @@ _MODEL_TYPES = {
         LK,
         LK_NLIp,
         NLK,
+        NLKp,
+        NLKpq,
         NLK_NLIp,
         NLKp_NLIp,
-        NLK_NLIpq,
         NLKpq_NLIp,
+        NLK_NLIpq,
+        NLKp_NLIpq,
         NLKpq_NLIpq,
         NLKApq_NLIp,
         NLKBpq_NLIp,
+        NLK_NLIp_YP,
+        NLKp_NLIp_YP,
+        NLKpq_NLIp_YP,
+        NLK_NLIpq_YP,
+        NLKp_NLIpq_YP,
         NLKpq_NLIpq_YP,
         NLKBpq_NLIpq_YP,
     )

@@ -173,6 +173,7 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8p
 .guide img { display: block; width: 100%; background: white; padding: 10px; border: 1px solid var(--line); border-radius: 10px }
 .guide figure { margin: 22px 0 }
 .guide table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; margin: 20px 0; font-size: 15px }
+.guide td code { white-space: nowrap }
 th, td { text-align: left; padding: 10px 14px; border: 1px solid var(--line); vertical-align: top; min-width: 105px }
 th { background: var(--soft); color: var(--ink) }
 .next { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 18px; justify-content: end }
@@ -417,7 +418,7 @@ j2rin calibrate material -df synthetic -mknb LK -md nm -ns -xtol 1e-10 -ftol 1e-
 <li id="calibrate-material-no-project"><a href="#calibrate-material-no-project" aria-label="Link to --no-project">#</a><strong><code>--no-project</code></strong><span class="description">Skip project discovery. Incompatible with <code>--project</code>.</span><span class="parameter-metadata"><span class="metadata-item metadata-default"><span class="metadata-label">default:</span> <code>False</code></span></span></li>
 <li id="calibrate-material-data-folder-name"><a href="#calibrate-material-data-folder-name" aria-label="Link to --data_folder_name">#</a><strong><code>--data_folder_name</code>, <code>-df STR</code></strong><span class="description">Dataset name used for presets and output. Histories default to <code>data/&lt;name&gt;</code> under the working directory or <code>&lt;project data&gt;/&lt;name&gt;</code> with a project.</span><span class="parameter-metadata"><span class="metadata-item metadata-required">Required</span></span></li>
 <li id="calibrate-material-data-folder-path"><a href="#calibrate-material-data-folder-path" aria-label="Link to --data_folder_path">#</a><strong><code>--data_folder_path</code>, <code>-dfp PATH</code></strong><span class="description">Directory of CSV or ZIP histories. True strain as a fraction (<code>etrue</code>, <code>e</code>), true stress in ksi (<code>strue(ksi)</code>, <code>s</code>, <code>s_ksi</code>, <code>strue_ksi</code>), optional ramp index (<code>r</code>) and time in seconds (<code>t(s)</code>, <code>t</code>, <code>t_sec</code>). Relative paths are tried under <code>data/&lt;-df&gt;</code>, then <code>data</code>, then the project root.</span></li>
-<li id="calibrate-material-mknb"><a href="#calibrate-material-mknb" aria-label="Link to --mknb">#</a><strong><code>--mknb</code>, <code>-mknb STR</code></strong><span class="description">Model key or alias, e.g. <code>CV2</code>, <code>CMB2</code>, <code>YPB2</code>.</span><span class="parameter-metadata"><span class="metadata-item metadata-required">Required</span></span></li>
+<li id="calibrate-material-mknb"><a href="#calibrate-material-mknb" aria-label="Link to --mknb">#</a><strong><code>--mknb</code>, <code>-mknb STR</code></strong><span class="description">Case-sensitive model key or alias, e.g. <code>NLK2p</code>, <code>CV2</code>, <code>YPB2</code>. See Model keys and aliases in the workflow guide.</span><span class="parameter-metadata"><span class="metadata-item metadata-required">Required</span></span></li>
 <li id="calibrate-material-history-controls-model"><a href="#calibrate-material-history-controls-model" aria-label="Link to --history_controls_model STR">#</a><strong><code>--history_controls_model STR</code></strong><span class="description">Use this model's history exclusions/weights without changing the material model.</span></li>
 </ul>
 </section>
@@ -543,7 +544,7 @@ j2rin calibrate material -df synthetic -mknb LK -md nm -ns -xtol 1e-10 -ftol 1e-
 <li id="calibrate-component-no-project"><a href="#calibrate-component-no-project" aria-label="Link to --no-project">#</a><strong><code>--no-project</code></strong><span class="description">Skip project discovery. Incompatible with <code>--project</code>.</span><span class="parameter-metadata"><span class="metadata-item metadata-default"><span class="metadata-label">default:</span> <code>False</code></span></span></li>
 <li id="calibrate-component-data-folder-name"><a href="#calibrate-component-data-folder-name" aria-label="Link to --data_folder_name">#</a><strong><code>--data_folder_name</code>, <code>-df STR</code></strong><span class="description">Dataset name used for presets and output. Histories default to <code>data/&lt;name&gt;</code> under the working directory or <code>&lt;project data&gt;/&lt;name&gt;</code> with a project.</span><span class="parameter-metadata"><span class="metadata-item metadata-required">Required</span></span></li>
 <li id="calibrate-component-data-folder-path"><a href="#calibrate-component-data-folder-path" aria-label="Link to --data_folder_path">#</a><strong><code>--data_folder_path</code>, <code>-dfp PATH</code></strong><span class="description">Directory of CSV or ZIP histories. True strain as a fraction (<code>etrue</code>, <code>e</code>), true stress in ksi (<code>strue(ksi)</code>, <code>s</code>, <code>s_ksi</code>, <code>strue_ksi</code>), optional ramp index (<code>r</code>) and time in seconds (<code>t(s)</code>, <code>t</code>, <code>t_sec</code>). Relative paths are tried under <code>data/&lt;-df&gt;</code>, then <code>data</code>, then the project root.</span></li>
-<li id="calibrate-component-mknb"><a href="#calibrate-component-mknb" aria-label="Link to --mknb">#</a><strong><code>--mknb</code>, <code>-mknb STR</code></strong><span class="description">Model key or alias, e.g. <code>CV2</code>, <code>CMB2</code>, <code>YPB2</code>.</span><span class="parameter-metadata"><span class="metadata-item metadata-required">Required</span></span></li>
+<li id="calibrate-component-mknb"><a href="#calibrate-component-mknb" aria-label="Link to --mknb">#</a><strong><code>--mknb</code>, <code>-mknb STR</code></strong><span class="description">Case-sensitive model key or alias, e.g. <code>NLK2p</code>, <code>CV2</code>, <code>YPB2</code>. See Model keys and aliases in the workflow guide.</span><span class="parameter-metadata"><span class="metadata-item metadata-required">Required</span></span></li>
 <li id="calibrate-component-history-controls-model"><a href="#calibrate-component-history-controls-model" aria-label="Link to --history_controls_model STR">#</a><strong><code>--history_controls_model STR</code></strong><span class="description">Use this model's history exclusions/weights without changing the material model.</span></li>
 </ul>
 </section>
@@ -664,7 +665,7 @@ j2rin calibrate material -df synthetic -mknb LK -md nm -ns -xtol 1e-10 -ftol 1e-
 <li id="calibrate-hybrid-no-project"><a href="#calibrate-hybrid-no-project" aria-label="Link to --no-project">#</a><strong><code>--no-project</code></strong><span class="description">Skip project discovery. Incompatible with <code>--project</code>.</span><span class="parameter-metadata"><span class="metadata-item metadata-default"><span class="metadata-label">default:</span> <code>False</code></span></span></li>
 <li id="calibrate-hybrid-data-folder-name"><a href="#calibrate-hybrid-data-folder-name" aria-label="Link to --data_folder_name">#</a><strong><code>--data_folder_name</code>, <code>-df STR</code></strong><span class="description">Dataset name used for presets and output. Histories default to <code>data/&lt;name&gt;</code> under the working directory or <code>&lt;project data&gt;/&lt;name&gt;</code> with a project.</span><span class="parameter-metadata"><span class="metadata-item metadata-required">Required</span></span></li>
 <li id="calibrate-hybrid-data-folder-path"><a href="#calibrate-hybrid-data-folder-path" aria-label="Link to --data_folder_path">#</a><strong><code>--data_folder_path</code>, <code>-dfp PATH</code></strong><span class="description">Directory of CSV or ZIP histories. True strain as a fraction (<code>etrue</code>, <code>e</code>), true stress in ksi (<code>strue(ksi)</code>, <code>s</code>, <code>s_ksi</code>, <code>strue_ksi</code>), optional ramp index (<code>r</code>) and time in seconds (<code>t(s)</code>, <code>t</code>, <code>t_sec</code>). Relative paths are tried under <code>data/&lt;-df&gt;</code>, then <code>data</code>, then the project root.</span></li>
-<li id="calibrate-hybrid-mknb"><a href="#calibrate-hybrid-mknb" aria-label="Link to --mknb">#</a><strong><code>--mknb</code>, <code>-mknb STR</code></strong><span class="description">Model key or alias, e.g. <code>CV2</code>, <code>CMB2</code>, <code>YPB2</code>.</span><span class="parameter-metadata"><span class="metadata-item metadata-required">Required</span></span></li>
+<li id="calibrate-hybrid-mknb"><a href="#calibrate-hybrid-mknb" aria-label="Link to --mknb">#</a><strong><code>--mknb</code>, <code>-mknb STR</code></strong><span class="description">Case-sensitive model key or alias, e.g. <code>NLK2p</code>, <code>CV2</code>, <code>YPB2</code>. See Model keys and aliases in the workflow guide.</span><span class="parameter-metadata"><span class="metadata-item metadata-required">Required</span></span></li>
 <li id="calibrate-hybrid-history-controls-model"><a href="#calibrate-hybrid-history-controls-model" aria-label="Link to --history_controls_model STR">#</a><strong><code>--history_controls_model STR</code></strong><span class="description">Use this model's history exclusions/weights without changing the material model.</span></li>
 </ul>
 </section>
@@ -785,7 +786,7 @@ j2rin calibrate material -df synthetic -mknb LK -md nm -ns -xtol 1e-10 -ftol 1e-
 <li id="calibrate-nested-no-project"><a href="#calibrate-nested-no-project" aria-label="Link to --no-project">#</a><strong><code>--no-project</code></strong><span class="description">Skip project discovery. Incompatible with <code>--project</code>.</span><span class="parameter-metadata"><span class="metadata-item metadata-default"><span class="metadata-label">default:</span> <code>False</code></span></span></li>
 <li id="calibrate-nested-data-folder-name"><a href="#calibrate-nested-data-folder-name" aria-label="Link to --data_folder_name">#</a><strong><code>--data_folder_name</code>, <code>-df STR</code></strong><span class="description">Dataset name used for presets and output. Histories default to <code>data/&lt;name&gt;</code> under the working directory or <code>&lt;project data&gt;/&lt;name&gt;</code> with a project.</span><span class="parameter-metadata"><span class="metadata-item metadata-required">Required</span></span></li>
 <li id="calibrate-nested-data-folder-path"><a href="#calibrate-nested-data-folder-path" aria-label="Link to --data_folder_path">#</a><strong><code>--data_folder_path</code>, <code>-dfp PATH</code></strong><span class="description">Directory of CSV or ZIP histories. True strain as a fraction (<code>etrue</code>, <code>e</code>), true stress in ksi (<code>strue(ksi)</code>, <code>s</code>, <code>s_ksi</code>, <code>strue_ksi</code>), optional ramp index (<code>r</code>) and time in seconds (<code>t(s)</code>, <code>t</code>, <code>t_sec</code>). Relative paths are tried under <code>data/&lt;-df&gt;</code>, then <code>data</code>, then the project root.</span></li>
-<li id="calibrate-nested-mknb"><a href="#calibrate-nested-mknb" aria-label="Link to --mknb">#</a><strong><code>--mknb</code>, <code>-mknb STR</code></strong><span class="description">Model key or alias, e.g. <code>CV2</code>, <code>CMB2</code>, <code>YPB2</code>.</span><span class="parameter-metadata"><span class="metadata-item metadata-required">Required</span></span></li>
+<li id="calibrate-nested-mknb"><a href="#calibrate-nested-mknb" aria-label="Link to --mknb">#</a><strong><code>--mknb</code>, <code>-mknb STR</code></strong><span class="description">Case-sensitive model key or alias, e.g. <code>NLK2p</code>, <code>CV2</code>, <code>YPB2</code>. See Model keys and aliases in the workflow guide.</span><span class="parameter-metadata"><span class="metadata-item metadata-required">Required</span></span></li>
 <li id="calibrate-nested-history-controls-model"><a href="#calibrate-nested-history-controls-model" aria-label="Link to --history_controls_model STR">#</a><strong><code>--history_controls_model STR</code></strong><span class="description">Use this model's history exclusions/weights without changing the material model.</span></li>
 </ul>
 </section>
@@ -910,7 +911,7 @@ j2rin calibrate material -df synthetic -mknb LK -md nm -ns -xtol 1e-10 -ftol 1e-
 <li id="evaluate-material-no-project"><a href="#evaluate-material-no-project" aria-label="Link to --no-project">#</a><strong><code>--no-project</code></strong><span class="description">Skip project discovery. Incompatible with <code>--project</code>.</span><span class="parameter-metadata"><span class="metadata-item metadata-default"><span class="metadata-label">default:</span> <code>False</code></span></span></li>
 <li id="evaluate-material-data-folder-name"><a href="#evaluate-material-data-folder-name" aria-label="Link to --data_folder_name">#</a><strong><code>--data_folder_name</code>, <code>-df STR</code></strong><span class="description">Dataset name used for presets and output. Histories default to <code>data/&lt;name&gt;</code> under the working directory or <code>&lt;project data&gt;/&lt;name&gt;</code> with a project.</span><span class="parameter-metadata"><span class="metadata-item metadata-required">Required</span></span></li>
 <li id="evaluate-material-data-folder-path"><a href="#evaluate-material-data-folder-path" aria-label="Link to --data_folder_path">#</a><strong><code>--data_folder_path</code>, <code>-dfp PATH</code></strong><span class="description">Directory of CSV or ZIP histories. True strain as a fraction (<code>etrue</code>, <code>e</code>), true stress in ksi (<code>strue(ksi)</code>, <code>s</code>, <code>s_ksi</code>, <code>strue_ksi</code>), optional ramp index (<code>r</code>) and time in seconds (<code>t(s)</code>, <code>t</code>, <code>t_sec</code>). Relative paths are tried under <code>data/&lt;-df&gt;</code>, then <code>data</code>, then the project root.</span></li>
-<li id="evaluate-material-mknb"><a href="#evaluate-material-mknb" aria-label="Link to --mknb">#</a><strong><code>--mknb</code>, <code>-mknb STR</code></strong><span class="description">Model key or alias, e.g. <code>CV2</code>, <code>CMB2</code>, <code>YPB2</code>.</span><span class="parameter-metadata"><span class="metadata-item metadata-required">Required</span></span></li>
+<li id="evaluate-material-mknb"><a href="#evaluate-material-mknb" aria-label="Link to --mknb">#</a><strong><code>--mknb</code>, <code>-mknb STR</code></strong><span class="description">Case-sensitive model key or alias, e.g. <code>NLK2p</code>, <code>CV2</code>, <code>YPB2</code>. See Model keys and aliases in the workflow guide.</span><span class="parameter-metadata"><span class="metadata-item metadata-required">Required</span></span></li>
 <li id="evaluate-material-history-controls-model"><a href="#evaluate-material-history-controls-model" aria-label="Link to --history_controls_model STR">#</a><strong><code>--history_controls_model STR</code></strong><span class="description">Use this model's history exclusions/weights without changing the material model.</span></li>
 </ul>
 </section>
@@ -1195,7 +1196,8 @@ fits that use force–displacement data. After <code>j2rin evaluate</code>, choo
 response to compare, either <code>material</code> or <code>component</code>. Put options after
 the selection.</p>
 <p>The analysis workflows share a dataset key (<code>-df</code>) and a case-sensitive
-model (<code>-mknb</code>). By default they look for <code>j2rin.jsonc</code> in the working directory.
+<a href="#model-keys-and-aliases">model key or alias</a> (<code>-mknb</code>). By default they
+look for <code>j2rin.jsonc</code> in the working directory.
 Use <code>--project</code> to choose another file or <code>--no-project</code> to skip discovery.
 The project root is the directory containing the selected file, or the working
 directory when no file is selected.</p>
@@ -1289,9 +1291,11 @@ reads only the study files its workflow uses.</p>
 Discovery checks only the working directory. Use <code>--no-project</code> for a
 standalone invocation. The Python function <code>simulate</code> never reads a project.</li>
 <li><code>--materials FILE</code> selects a JSONC catalog. Under <code>master</code>, use a
-dataset key, then a model name such as <code>CV2</code>, then the fields described
-under <a href="#define-a-fit-and-run-it">Define a fit</a>. An expanded model key is
-also valid. Specify just one spelling for a given model in each mapping.
+dataset key, then a <a href="#model-keys-and-aliases">model key or alias</a>, then
+the fields described under <a href="#define-a-fit-and-run-it">Define a fit</a>.
+For example, <code>-mknb CV2</code> looks up <code>NLK2_NLIp</code> or <code>CV2</code>. Specify only one
+of those names per mapping. A key without the count (<code>NLK_NLIp</code>) matches
+only a request using that same spelling.
 Optional <code>calibration_defaults</code> entries are keyed by model and supply
 <code>switches</code> and <code>boundaries</code> shared across datasets. Dataset-specific
 values override these defaults by coefficient. A selected bounds suffix
@@ -1402,8 +1406,10 @@ JSONC file changes the treatment of <code>A.csv</code> for a dataset named <code
   &quot;memory&quot;: {}
 }
 </code></pre>
-<p>Use original filename stems, even when selecting histories by alias. LK, LV
-and CV models use <code>standard</code>. CM, CMA, CMB, YP and YPB use <code>memory</code>.
+<p>Use original filename stems, even when selecting histories by alias. After
+<a href="#model-keys-and-aliases">model alias expansion</a>, keys containing <code>q</code> use
+<code>memory</code>. All other keys use <code>standard</code>, including <code>NLK2_NLIp_YP</code> and
+<code>NLK2p_NLIp_YP</code>. The plateau transition alone does not select <code>memory</code>.
 <code>--history_controls_model</code> selects a different model's rules while retaining
 the simulated model. Unlisted datasets, specimens and ramps keep the defaults.</p>
 <p>Supply equal-length lists of distinct zero-based ramps and finite nonnegative
@@ -1414,7 +1420,192 @@ offsets <code>rmax</code> unless <code>fixed_rmax</code> is true. In <code>err</
 both exclude points from scoring. Use <code>--ignore_exclusions</code> to bypass
 simulation and scoring exclusions or <code>--ignore_weights</code> for unit weights.</p>
 <a class="next" href="#choose-a-material">Choose a material<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-<article class="guide" id="choose-a-material"><div class="crumb">Workflow guide</div><h1>Choose a material</h1><p>Give every model a positive Young’s modulus <code>E</code> and initial yield stress <code>syo</code>.
+<article class="guide" id="choose-a-material"><div class="crumb">Workflow guide</div><h1>Choose a material</h1><h3 id="model-keys-and-aliases">Model keys and aliases</h3>
+<p>The table lists every material model accepted by Python’s <code>simulate</code>,
+<code>j2rin calibrate material</code> and <code>j2rin evaluate material</code>. Names are
+case-sensitive. Each alias expands to the key in the first column.
+For example, <code>-mknb CMA2</code> selects <code>NLK2Apq_NLIp</code>. A dash means there is
+no alias. New component analyses have <a href="#abaqus-input-requirements">additional restrictions</a>.</p>
+<p>The nonlinear examples use two backstress components. Replace <code>2</code> in the
+key or alias with the desired positive integer <code>n</code>, without leading zeros.
+The B variants require at least two components.</p>
+<table>
+<thead>
+<tr>
+<th>Expanded key</th>
+<th>Alias</th>
+<th>Alternate key</th>
+<th>Coefficients in addition to <code>E</code> and <code>syo</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LK</code></td>
+<td>—</td>
+<td><code>LK1</code></td>
+<td><code>C</code> or <code>tm</code></td>
+</tr>
+<tr>
+<td><code>LK_NLIp</code></td>
+<td><code>LV</code></td>
+<td><code>LK1_NLIp</code></td>
+<td><code>C</code> or <code>tm</code>, plus <code>Rinf</code>, <code>b</code></td>
+</tr>
+<tr>
+<td><code>NLK2</code></td>
+<td>—</td>
+<td><code>NLK</code></td>
+<td><code>C</code>, <code>go</code></td>
+</tr>
+<tr>
+<td><code>NLK2p</code></td>
+<td>—</td>
+<td><code>NLKp</code></td>
+<td><code>C</code>, <code>go</code>, <code>ginf</code>, <code>a</code></td>
+</tr>
+<tr>
+<td><code>NLK2pq</code></td>
+<td>—</td>
+<td><code>NLKpq</code></td>
+<td><code>C</code>, <code>go</code>, <code>Do</code>, <code>Dinf</code>, <code>a</code>, <code>cinf</code>, <code>eta</code></td>
+</tr>
+<tr>
+<td><code>NLK2_NLIp</code></td>
+<td><code>CV2</code></td>
+<td><code>NLK_NLIp</code></td>
+<td><code>C</code>, <code>go</code>, <code>Rinf</code>, <code>b</code></td>
+</tr>
+<tr>
+<td><code>NLK2p_NLIp</code></td>
+<td>—</td>
+<td><code>NLKp_NLIp</code></td>
+<td><code>C</code>, <code>go</code>, <code>ginf</code>, <code>a</code>, <code>Rinf</code>, <code>b</code></td>
+</tr>
+<tr>
+<td><code>NLK2pq_NLIp</code></td>
+<td>—</td>
+<td><code>NLKpq_NLIp</code></td>
+<td><code>C</code>, <code>go</code>, <code>Do</code>, <code>Dinf</code>, <code>a</code>, <code>cinf</code>, <code>eta</code>, <code>Rinf</code>, <code>b</code></td>
+</tr>
+<tr>
+<td><code>NLK2Apq_NLIp</code></td>
+<td><code>CMA2</code></td>
+<td><code>NLKApq_NLIp</code></td>
+<td><code>C</code>, <code>go</code>, <code>Dinf</code>, <code>a</code>, <code>cinf</code>, <code>eta</code>, <code>Rinf</code>, <code>b</code></td>
+</tr>
+<tr>
+<td><code>NLK2Bpq_NLIp</code></td>
+<td><code>CMB2</code></td>
+<td><code>NLKBpq_NLIp</code></td>
+<td><code>C</code>, <code>go</code>, <code>Dinf</code>, <code>a</code>, <code>cinf</code>, <code>eta</code>, <code>Rinf</code>, <code>b</code></td>
+</tr>
+<tr>
+<td><code>NLK2_NLIpq</code></td>
+<td>—</td>
+<td><code>NLK_NLIpq</code></td>
+<td><code>C</code>, <code>go</code>, <code>eta</code>, <code>Qo</code>, <code>Qinf</code>, <code>b</code>, <code>c</code></td>
+</tr>
+<tr>
+<td><code>NLK2p_NLIpq</code></td>
+<td>—</td>
+<td><code>NLKp_NLIpq</code></td>
+<td><code>C</code>, <code>go</code>, <code>ginf</code>, <code>a</code>, <code>eta</code>, <code>Qo</code>, <code>Qinf</code>, <code>b</code>, <code>c</code></td>
+</tr>
+<tr>
+<td><code>NLK2pq_NLIpq</code></td>
+<td><code>CM2</code></td>
+<td><code>NLKpq_NLIpq</code></td>
+<td><code>C</code>, <code>go</code>, <code>Do</code>, <code>Dinf</code>, <code>a</code>, <code>cinf</code>, <code>eta</code>, <code>Qo</code>, <code>Qinf</code>, <code>b</code>, <code>c</code></td>
+</tr>
+<tr>
+<td><code>NLK2_NLIp_YP</code></td>
+<td>—</td>
+<td><code>NLK_NLIp_YP</code></td>
+<td><code>C</code>, <code>go</code>, <code>Rinf</code>, <code>b</code>, <code>cR</code>, <code>b_st</code>, <code>q_tr</code></td>
+</tr>
+<tr>
+<td><code>NLK2p_NLIp_YP</code></td>
+<td>—</td>
+<td><code>NLKp_NLIp_YP</code></td>
+<td><code>C</code>, <code>go</code>, <code>ginf</code>, <code>a</code>, <code>Rinf</code>, <code>b</code>, <code>cR</code>, <code>b_st</code>, <code>q_tr</code></td>
+</tr>
+<tr>
+<td><code>NLK2pq_NLIp_YP</code></td>
+<td>—</td>
+<td><code>NLKpq_NLIp_YP</code></td>
+<td><code>C</code>, <code>go</code>, <code>Do</code>, <code>Dinf</code>, <code>a</code>, <code>cinf</code>, <code>eta</code>, <code>Rinf</code>, <code>b</code>, <code>cR</code>, <code>b_st</code>, <code>q_tr</code></td>
+</tr>
+<tr>
+<td><code>NLK2_NLIpq_YP</code></td>
+<td>—</td>
+<td><code>NLK_NLIpq_YP</code></td>
+<td><code>C</code>, <code>go</code>, <code>eta</code>, <code>Qo</code>, <code>Qinf</code>, <code>b</code>, <code>c</code>, <code>cR</code>, <code>b_st</code>, <code>q_tr</code></td>
+</tr>
+<tr>
+<td><code>NLK2p_NLIpq_YP</code></td>
+<td>—</td>
+<td><code>NLKp_NLIpq_YP</code></td>
+<td><code>C</code>, <code>go</code>, <code>ginf</code>, <code>a</code>, <code>eta</code>, <code>Qo</code>, <code>Qinf</code>, <code>b</code>, <code>c</code>, <code>cR</code>, <code>b_st</code>, <code>q_tr</code></td>
+</tr>
+<tr>
+<td><code>NLK2pq_NLIpq_YP</code></td>
+<td><code>YP2</code></td>
+<td><code>NLKpq_NLIpq_YP</code></td>
+<td><code>C</code>, <code>go</code>, <code>Do</code>, <code>Dinf</code>, <code>a</code>, <code>cinf</code>, <code>eta</code>, <code>Qo</code>, <code>Qinf</code>, <code>b</code>, <code>c</code>, <code>cR</code>, <code>b_st</code>, <code>q_tr</code></td>
+</tr>
+<tr>
+<td><code>NLK2Bpq_NLIpq_YP</code></td>
+<td><code>YPB2</code></td>
+<td><code>NLKBpq_NLIpq_YP</code></td>
+<td><code>C</code>, <code>go</code>, <code>Dinf</code>, <code>a</code>, <code>cinf</code>, <code>eta</code>, <code>Qo</code>, <code>Qinf</code>, <code>b</code>, <code>c</code>, <code>cR</code>, <code>b_st</code>, <code>q_tr</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Component counts.</strong> The alternate <code>NLK</code> keys infer the count from the
+lengths of <code>C</code> and <code>go</code>. An explicit count must match both lengths.
+Nonlinear kinematic aliases always require the count. Linear kinematic
+models have one component and the alias <code>LV</code> takes no count. When using
+an alternate key, use that exact spelling in the <a href="#project-files">materials catalog</a>.</p>
+<p><strong>Reading the key.</strong> The letters <code>p</code> and <code>q</code> denote accumulated equivalent
+plastic strain and the radius of the plastic strain memory surface. In the
+kinematic part of the key (before the first underscore), <code>p</code> or <code>pq</code>
+specifies how recovery rates evolve. Without either, the rates are constant.
+The suffixes <code>_NLIp</code> and <code>_NLIpq</code> specify isotropic hardening. Omitting
+both keeps the yield radius fixed.</p>
+<p><strong>Yield plateau.</strong> The suffix <code>_YP</code> adds an initial plateau. The rest of the
+key describes the subsequent hardening, with accumulated plastic strain
+measured from the transition. Every plateau uses <code>q_tr</code> for the transition,
+including models with no <code>q</code> in the key. Supply <code>eta</code> only when recovery or
+isotropic hardening depends on <code>q</code> after the transition.</p>
+<p><strong>Reductions.</strong> Only three families have a reduction letter after the count.
+The A form (<code>CMAn</code> for <code>n</code> components) sets the initial recovery targets
+<code>Do</code> equal to <code>go</code> for every component. The B forms (<code>CMBn</code> and <code>YPBn</code>)
+also set <code>Do = go</code> and allow only the first recovery rate to evolve.
+Supply one value each for <code>Dinf</code>, <code>a</code> and <code>cinf</code> in the B forms. Both
+<code>C</code> and <code>go</code> still need one value per component.</p>
+<p>Use only the combinations in the table. In particular, <code>CMA2</code> and <code>CMB2</code>
+both expand to keys ending in <code>_NLIp</code>. The keys <code>NLK2Apq_NLIpq</code>,
+<code>NLK2Bpq_NLIpq</code> and <code>NLK2Apq_NLIpq_YP</code> are unsupported.</p>
+<p><strong>Example with evolving recovery.</strong> To simulate cyclic loading without
+isotropic hardening, use <code>NLK2p</code> and supply just the kinematic parameters
+along with the elastic modulus and initial yield stress. Stresses are in ksi.</p>
+<pre><code class="language-python">from j2rin import simulate
+
+stress = simulate(
+    [0.0, 0.005, -0.005, 0.01],
+    model=&quot;NLK2p&quot;,
+    parameters={
+        &quot;E&quot;: 28500.0, &quot;syo&quot;: 40.0, &quot;C&quot;: [1000.0, 200.0],
+        &quot;go&quot;: [30.0, 5.0], &quot;ginf&quot;: [70.0, 10.0], &quot;a&quot;: [5.0, 7.0],
+    },
+)
+print(stress.round(2).tolist())
+# [0.0, 43.81, -43.79, 47.76]
+</code></pre>
+<p>The model supplies the fixed coefficients internally. For calibration,
+include only the input coefficients in <code>switches</code> and <code>boundaries</code>.</p>
+<h3 id="material-coefficients">Material coefficients</h3>
+<p>Give every model a positive Young’s modulus <code>E</code> and initial yield stress <code>syo</code>.
 Use finite numeric coefficients. <code>Rinf</code>, <code>Qo</code> and <code>Qinf</code> specify isotropic
 hardening in terms of the yield surface radius. They have stress units and
 are distinct from the axial saturation stress used by <code>--con0</code>. Strain,
@@ -1425,54 +1616,26 @@ their respective strain measures.</p>
 accepts a dimensionless scalar satisfying <code>-1 &lt; nu &lt; 0.5</code>. If omitted,
 <code>nu</code> defaults to 0.3. The standalone solver and Abaqus material definitions
 use the same value. A saved fit retains any explicit <code>nu</code>.</p>
-<table>
-<thead>
-<tr>
-<th>Model</th>
-<th>Coefficients in addition to E and syo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>LK</code></td>
-<td>One kinematic modulus <code>C</code>. An alternative post-yield tangent <code>tm</code> gives <code>C = tm/(1 - tm/E)</code>.</td>
-</tr>
-<tr>
-<td><code>LV</code></td>
-<td>LK plus isotropic saturation <code>Rinf</code> and rate <code>b</code>.</td>
-</tr>
-<tr>
-<td><code>CVn</code></td>
-<td><code>n</code> moduli <code>C</code> and initial recovery rates <code>go</code>, plus <code>Rinf</code> and <code>b</code>.</td>
-</tr>
-<tr>
-<td><code>CMn</code></td>
-<td><code>C</code>, <code>go</code>, initial and limiting recovery targets <code>Do</code> and <code>Dinf</code>, rates <code>a</code> and <code>cinf</code>, memory partition <code>eta</code>, initial and limiting isotropic targets <code>Qo</code> and <code>Qinf</code> and rates <code>b</code> and <code>c</code>.</td>
-</tr>
-<tr>
-<td><code>CMAn</code></td>
-<td>CM recovery with <code>Do = go</code>. Supply <code>C</code>, <code>go</code>, <code>Dinf</code>, <code>a</code>, <code>cinf</code>, <code>eta</code>, <code>Rinf</code> and <code>b</code>.</td>
-</tr>
-<tr>
-<td><code>CMBn</code></td>
-<td>CMA with evolving recovery only on the first component. Supply one value each for <code>Dinf</code>, <code>a</code> and <code>cinf</code>.</td>
-</tr>
-<tr>
-<td><code>YPn</code></td>
-<td>CM plus softening fraction <code>cR</code>, short-stage rate <code>b_st</code> and transition radius <code>q_tr</code>.</td>
-</tr>
-<tr>
-<td><code>YPBn</code></td>
-<td>YP with <code>Do = go</code> and evolving recovery only on the first component. Supply one value each for <code>Dinf</code>, <code>a</code> and <code>cinf</code>.</td>
-</tr>
-</tbody>
-</table>
-<p>Replace <code>n</code> by a positive count, e.g. <code>CV2</code>. The B variants require at least
-two components. Use one entry per component in each recovery vector unless a
-reduction is specified. <code>go</code> is nonnegative. The full recovery parameterization
-also accepts <code>ainf = Dinf</code> and <code>binf = Do - Dinf</code> together. Choose one
-representation for a fit. Supply either <code>C</code> or <code>tm</code> for the linear models.
-Material construction rejects unknown coefficients and mixed parameterizations
+<ul>
+<li><strong>Kinematic hardening.</strong> Supply one modulus <code>C</code> per backstress component.
+For linear kinematic hardening, the post-yield tangent <code>tm</code> can replace
+<code>C</code> using <code>C = tm/(1 - tm/E)</code>.</li>
+<li><strong>Recovery.</strong> Give one nonnegative initial rate <code>go</code> per nonlinear
+component. With <code>p</code> alone, the rate approaches <code>ginf</code> at rate <code>a</code>.
+With <code>pq</code>, <code>Do</code> and <code>Dinf</code> are the initial and limiting recovery targets.
+The rates <code>a</code> and <code>cinf</code> act on <code>p</code> and <code>q</code>, respectively. Supply one
+entry per component except for the reductions above. Where the table
+lists both <code>Do</code> and <code>Dinf</code>, you can replace that pair with <code>ainf = Dinf</code>
+and <code>binf = Do - Dinf</code>. Choose one representation for a fit.</li>
+<li><strong>Isotropic hardening.</strong> <code>_NLIp</code> uses a fixed saturation radius <code>Rinf</code>
+and rate <code>b</code>. For <code>_NLIpq</code>, the saturation target evolves from <code>Qo</code> toward
+<code>Qinf</code>. The rates <code>b</code> and <code>c</code> act on <code>p</code> and <code>q</code>, respectively.</li>
+<li><strong>Plastic strain memory.</strong> <code>eta</code> partitions the growth and translation of
+the memory surface.</li>
+<li><strong>Yield plateau.</strong> Supply the softening fraction <code>cR</code>, short-stage rate
+<code>b_st</code> and transition radius <code>q_tr</code>.</li>
+</ul>
+<p>Material construction rejects unknown coefficients and mixed parameterizations
 before simulation or calibration. Remove the matching
 switches and bounds when removing a coefficient. Keep descriptive fields under
 <code>_meta</code> inside each parameter record. See
@@ -1741,6 +1904,14 @@ carrying the reaction force. All nodes in the set must share the same
 <code>RF</code> for that set.</p>
 <p><strong>New analyses</strong> require a licensed Abaqus/Standard installation and material
 parameters supplied through <code>-pf</code> or a dataset preset.</p>
+<p>Of the <a href="#model-keys-and-aliases">material models</a>, <code>LV</code> and <code>CVn</code> use Abaqus
+combined hardening. The package has no Abaqus material mapping for <code>LK</code>,
+<code>NLKn</code> or <code>NLKn_NLIpq</code>. All other models use a UMAT. Use a YP source for
+every key ending in <code>_YP</code> and a CM source for the remaining UMAT models.
+The source must match the number of backstress components and the intended
+constitutive law. A matching property layout alone cannot establish that the
+plateau and short-term hardening rules agree. Replaying existing curves
+requires no material definition.</p>
 <ul>
 <li><strong>Input decks.</strong> Place one deck per specimen in <code>template_dir</code>. For
 <code>sample.csv</code>, exactly one filename must end in <code>sample.inp</code>. If the
@@ -1752,7 +1923,7 @@ another after the static step data.</li>
 displacement boundary condition with a multiplier of <code>1.0</code>.</li>
 <li><strong>Output.</strong> If you use <code>--field_output</code> to generate the field requests,
 delimit the output block with <code>** OUTPUT REQUESTS</code> and <code>*End Step</code>.</li>
-<li><strong>Memory models.</strong> Configure a Fortran compiler for Abaqus and place
+<li><strong>User materials.</strong> Configure a Fortran compiler for Abaqus and place
 exactly one compatible <code>.for</code> or <code>.f90</code> UMAT in <code>template_dir</code>. For
 <code>CM2</code>, use <code>abaqus/cm2.f90</code> with elements that have three direct and
 either one or three shear stress components.</li>
@@ -1774,7 +1945,7 @@ your model. The supplied <code>examples/tension/fit.jsonc</code> is for <code>LK
 <ul>
 <li><code>j2rin calibrate component</code> minimizes the RMS of specimen force errors. <code>-hk</code> and
 <code>-hko</code> include or omit exact component specimen names after configured exclusions.
-Material aliases do not apply.</li>
+Material history aliases do not apply to component specimen names.</li>
 <li><code>j2rin calibrate hybrid</code> minimizes the sum of material and component errors.
 <code>-hk</code> and <code>-hko</code> select material histories. The component file controls
 specimen selection.</li>
@@ -1783,7 +1954,8 @@ over saturation stress. A constrained material fit supplies each new
 trial's parameters. Select material histories as for hybrid calibration.
 Nested calibration uses <code>excludes_nested</code>.</li>
 </ul>
-<p>Nested fits require <code>-md tco</code> and <code>--ssbounds LOWER UPPER</code>. A zero
+<p>Nested fits require <code>-md tco</code>, <code>--ssbounds LOWER UPPER</code> and a finite
+saturation stress. This excludes both linear kinematic models. A zero
 bound uses the starting material's saturated stress and scores those
 coefficients before optimization. The bounds must then be finite and
 increasing. The inner constraint at target <code>x</code> is the interval

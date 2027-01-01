@@ -68,7 +68,7 @@ CONTROLS = f'''{{
       "exclusions": {{"{HISTORY}": {{"sim": {{"rmax": null}}, "err": {{"r": []}}}}}}
     }}
   }},
-  // CM, CMA, CMB, YP and YPB models use this section by default.
+  // Expanded model keys containing q use this section by default.
   "memory": {{}}
 }}
 '''

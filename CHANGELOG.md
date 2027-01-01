@@ -11,6 +11,11 @@ force–displacement histories.
 - Use `j2rin.simulate` in Python to compute axial stress on a prescribed
   strain grid. The [example study](README.md#example-study-with-j2rin-init)
   uses synthetic tensile data and needs no external solver.
+- The [model key reference](docs/WORKFLOWS.md#model-keys-and-aliases) lists
+  20 material families. Three additional models support evolving recovery
+  with a fixed yield radius or memory-dependent isotropic hardening. Five
+  additional yield-plateau models use the same transition rule with different
+  combinations of recovery and isotropic hardening.
 - [Replay the YPB2 fit](docs/WORKFLOWS.md#reproduce-the-cyclic-fit) to 20
   cycles of ASTM A992 coupon `CP8`. The saved fit holds Young’s modulus at
   28,550 ksi and Poisson’s ratio at 0.3.

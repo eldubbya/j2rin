@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import subprocess
 from collections.abc import Iterable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
@@ -73,6 +74,12 @@ def job_names(names: Iterable[str], suffix: str) -> list[str]:
     return jobs
 
 
+def requires_umat(model_key: str) -> bool:
+    """Identify models with the CM or YP property layout, including reductions."""
+    family = re.sub(r"\d+", "", mat.resolve_model_key(model_key))
+    return issubclass(mat.resolve_model(family), mat.NLKpq_NLIpq)
+
+
 def duplicate(names: Sequence[str], settings: Mapping[str, Any], model_key: str) -> list[str]:
     """Copy one input per specimen and, where needed, a single UMAT source.
 
@@ -96,7 +103,7 @@ def duplicate(names: Sequence[str], settings: Mapping[str, Any], model_key: str)
             )
         templates.append(matches[0])
     routine = None
-    if "pq" in model_key:
+    if requires_umat(model_key):
         routines = _umat_sources(source)
         if len(routines) != 1:
             raise FileNotFoundError(
@@ -119,14 +126,14 @@ def material_definition(parameters: dict[str, Any], model_key: str) -> str:
         parameters: Physical material constants in the template's stress units.
             Both material layouts use the model's dimensionless Poisson's ratio
             (``nu``).
-        model_key: Expanded model key. Memory models need a matching UMAT
-            source in the current analysis directory.
+        model_key: Expanded model key. The CM and YP layouts require a matching
+            UMAT source in the current analysis directory.
 
     Returns:
         A newline-terminated definition for a single material. The built-in
         model converts isotropic saturation from deviatoric to axial stress.
     """
-    if "pq" in model_key:
+    if requires_umat(model_key):
         routines = _umat_sources(Path.cwd())
         if len(routines) != 1:
             raise ValueError("Material preparation requires exactly one .for or .f90 UMAT source")

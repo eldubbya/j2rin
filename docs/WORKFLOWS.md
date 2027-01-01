@@ -21,7 +21,8 @@ response to compare, either `material` or `component`. Put options after
 the selection.
 
 The analysis workflows share a dataset key (`-df`) and a case-sensitive
-model (`-mknb`). By default they look for `j2rin.jsonc` in the working directory.
+[model key or alias](#model-keys-and-aliases) (`-mknb`). By default they
+look for `j2rin.jsonc` in the working directory.
 Use `--project` to choose another file or `--no-project` to skip discovery.
 The project root is the directory containing the selected file, or the working
 directory when no file is selected.
@@ -144,9 +145,11 @@ reads only the study files its workflow uses.
   Discovery checks only the working directory. Use `--no-project` for a
   standalone invocation. The Python function `simulate` never reads a project.
 - `--materials FILE` selects a JSONC catalog. Under `master`, use a
-  dataset key, then a model name such as `CV2`, then the fields described
-  under [Define a fit](#define-a-fit-and-run-it). An expanded model key is
-  also valid. Specify just one spelling for a given model in each mapping.
+  dataset key, then a [model key or alias](#model-keys-and-aliases), then
+  the fields described under [Define a fit](#define-a-fit-and-run-it).
+  For example, `-mknb CV2` looks up `NLK2_NLIp` or `CV2`. Specify only one
+  of those names per mapping. A key without the count (`NLK_NLIp`) matches
+  only a request using that same spelling.
   Optional `calibration_defaults` entries are keyed by model and supply
   `switches` and `boundaries` shared across datasets. Dataset-specific
   values override these defaults by coefficient. A selected bounds suffix
@@ -275,8 +278,10 @@ JSONC file changes the treatment of `A.csv` for a dataset named `steel`.
 }
 ```
 
-Use original filename stems, even when selecting histories by alias. LK, LV
-and CV models use `standard`. CM, CMA, CMB, YP and YPB use `memory`.
+Use original filename stems, even when selecting histories by alias. After
+[model alias expansion](#model-keys-and-aliases), keys containing `q` use
+`memory`. All other keys use `standard`, including `NLK2_NLIp_YP` and
+`NLK2p_NLIp_YP`. The plateau transition alone does not select `memory`.
 `--history_controls_model` selects a different model's rules while retaining
 the simulated model. Unlisted datasets, specimens and ramps keep the defaults.
 
@@ -289,6 +294,95 @@ both exclude points from scoring. Use `--ignore_exclusions` to bypass
 simulation and scoring exclusions or `--ignore_weights` for unit weights.
 
 ## Choose a material
+
+### Model keys and aliases
+
+The table lists every material model accepted by Python’s `simulate`,
+`j2rin calibrate material` and `j2rin evaluate material`. Names are
+case-sensitive. Each alias expands to the key in the first column.
+For example, `-mknb CMA2` selects `NLK2Apq_NLIp`. A dash means there is
+no alias. New component analyses have [additional restrictions](#abaqus-input-requirements).
+
+The nonlinear examples use two backstress components. Replace `2` in the
+key or alias with the desired positive integer `n`, without leading zeros.
+The B variants require at least two components.
+
+| Expanded key | Alias | Alternate key | Coefficients in addition to `E` and `syo` |
+| --- | --- | --- | --- |
+| `LK` | — | `LK1` | `C` or `tm` |
+| `LK_NLIp` | `LV` | `LK1_NLIp` | `C` or `tm`, plus `Rinf`, `b` |
+| `NLK2` | — | `NLK` | `C`, `go` |
+| `NLK2p` | — | `NLKp` | `C`, `go`, `ginf`, `a` |
+| `NLK2pq` | — | `NLKpq` | `C`, `go`, `Do`, `Dinf`, `a`, `cinf`, `eta` |
+| `NLK2_NLIp` | `CV2` | `NLK_NLIp` | `C`, `go`, `Rinf`, `b` |
+| `NLK2p_NLIp` | — | `NLKp_NLIp` | `C`, `go`, `ginf`, `a`, `Rinf`, `b` |
+| `NLK2pq_NLIp` | — | `NLKpq_NLIp` | `C`, `go`, `Do`, `Dinf`, `a`, `cinf`, `eta`, `Rinf`, `b` |
+| `NLK2Apq_NLIp` | `CMA2` | `NLKApq_NLIp` | `C`, `go`, `Dinf`, `a`, `cinf`, `eta`, `Rinf`, `b` |
+| `NLK2Bpq_NLIp` | `CMB2` | `NLKBpq_NLIp` | `C`, `go`, `Dinf`, `a`, `cinf`, `eta`, `Rinf`, `b` |
+| `NLK2_NLIpq` | — | `NLK_NLIpq` | `C`, `go`, `eta`, `Qo`, `Qinf`, `b`, `c` |
+| `NLK2p_NLIpq` | — | `NLKp_NLIpq` | `C`, `go`, `ginf`, `a`, `eta`, `Qo`, `Qinf`, `b`, `c` |
+| `NLK2pq_NLIpq` | `CM2` | `NLKpq_NLIpq` | `C`, `go`, `Do`, `Dinf`, `a`, `cinf`, `eta`, `Qo`, `Qinf`, `b`, `c` |
+| `NLK2_NLIp_YP` | — | `NLK_NLIp_YP` | `C`, `go`, `Rinf`, `b`, `cR`, `b_st`, `q_tr` |
+| `NLK2p_NLIp_YP` | — | `NLKp_NLIp_YP` | `C`, `go`, `ginf`, `a`, `Rinf`, `b`, `cR`, `b_st`, `q_tr` |
+| `NLK2pq_NLIp_YP` | — | `NLKpq_NLIp_YP` | `C`, `go`, `Do`, `Dinf`, `a`, `cinf`, `eta`, `Rinf`, `b`, `cR`, `b_st`, `q_tr` |
+| `NLK2_NLIpq_YP` | — | `NLK_NLIpq_YP` | `C`, `go`, `eta`, `Qo`, `Qinf`, `b`, `c`, `cR`, `b_st`, `q_tr` |
+| `NLK2p_NLIpq_YP` | — | `NLKp_NLIpq_YP` | `C`, `go`, `ginf`, `a`, `eta`, `Qo`, `Qinf`, `b`, `c`, `cR`, `b_st`, `q_tr` |
+| `NLK2pq_NLIpq_YP` | `YP2` | `NLKpq_NLIpq_YP` | `C`, `go`, `Do`, `Dinf`, `a`, `cinf`, `eta`, `Qo`, `Qinf`, `b`, `c`, `cR`, `b_st`, `q_tr` |
+| `NLK2Bpq_NLIpq_YP` | `YPB2` | `NLKBpq_NLIpq_YP` | `C`, `go`, `Dinf`, `a`, `cinf`, `eta`, `Qo`, `Qinf`, `b`, `c`, `cR`, `b_st`, `q_tr` |
+
+**Component counts.** The alternate `NLK` keys infer the count from the
+lengths of `C` and `go`. An explicit count must match both lengths.
+Nonlinear kinematic aliases always require the count. Linear kinematic
+models have one component and the alias `LV` takes no count. When using
+an alternate key, use that exact spelling in the [materials catalog](#project-files).
+
+**Reading the key.** The letters `p` and `q` denote accumulated equivalent
+plastic strain and the radius of the plastic strain memory surface. In the
+kinematic part of the key (before the first underscore), `p` or `pq`
+specifies how recovery rates evolve. Without either, the rates are constant.
+The suffixes `_NLIp` and `_NLIpq` specify isotropic hardening. Omitting
+both keeps the yield radius fixed.
+
+**Yield plateau.** The suffix `_YP` adds an initial plateau. The rest of the
+key describes the subsequent hardening, with accumulated plastic strain
+measured from the transition. Every plateau uses `q_tr` for the transition,
+including models with no `q` in the key. Supply `eta` only when recovery or
+isotropic hardening depends on `q` after the transition.
+
+**Reductions.** Only three families have a reduction letter after the count.
+The A form (`CMAn` for `n` components) sets the initial recovery targets
+`Do` equal to `go` for every component. The B forms (`CMBn` and `YPBn`)
+also set `Do = go` and allow only the first recovery rate to evolve.
+Supply one value each for `Dinf`, `a` and `cinf` in the B forms. Both
+`C` and `go` still need one value per component.
+
+Use only the combinations in the table. In particular, `CMA2` and `CMB2`
+both expand to keys ending in `_NLIp`. The keys `NLK2Apq_NLIpq`,
+`NLK2Bpq_NLIpq` and `NLK2Apq_NLIpq_YP` are unsupported.
+
+**Example with evolving recovery.** To simulate cyclic loading without
+isotropic hardening, use `NLK2p` and supply just the kinematic parameters
+along with the elastic modulus and initial yield stress. Stresses are in ksi.
+
+```python
+from j2rin import simulate
+
+stress = simulate(
+    [0.0, 0.005, -0.005, 0.01],
+    model="NLK2p",
+    parameters={
+        "E": 28500.0, "syo": 40.0, "C": [1000.0, 200.0],
+        "go": [30.0, 5.0], "ginf": [70.0, 10.0], "a": [5.0, 7.0],
+    },
+)
+print(stress.round(2).tolist())
+# [0.0, 43.81, -43.79, 47.76]
+```
+
+The model supplies the fixed coefficients internally. For calibration,
+include only the input coefficients in `switches` and `boundaries`.
+
+### Material coefficients
 
 Give every model a positive Young’s modulus `E` and initial yield stress `syo`.
 Use finite numeric coefficients. `Rinf`, `Qo` and `Qinf` specify isotropic
@@ -303,22 +397,24 @@ accepts a dimensionless scalar satisfying `-1 < nu < 0.5`. If omitted,
 `nu` defaults to 0.3. The standalone solver and Abaqus material definitions
 use the same value. A saved fit retains any explicit `nu`.
 
-| Model | Coefficients in addition to E and syo |
-| --- | --- |
-| `LK` | One kinematic modulus `C`. An alternative post-yield tangent `tm` gives `C = tm/(1 - tm/E)`. |
-| `LV` | LK plus isotropic saturation `Rinf` and rate `b`. |
-| `CVn` | `n` moduli `C` and initial recovery rates `go`, plus `Rinf` and `b`. |
-| `CMn` | `C`, `go`, initial and limiting recovery targets `Do` and `Dinf`, rates `a` and `cinf`, memory partition `eta`, initial and limiting isotropic targets `Qo` and `Qinf` and rates `b` and `c`. |
-| `CMAn` | CM recovery with `Do = go`. Supply `C`, `go`, `Dinf`, `a`, `cinf`, `eta`, `Rinf` and `b`. |
-| `CMBn` | CMA with evolving recovery only on the first component. Supply one value each for `Dinf`, `a` and `cinf`. |
-| `YPn` | CM plus softening fraction `cR`, short-stage rate `b_st` and transition radius `q_tr`. |
-| `YPBn` | YP with `Do = go` and evolving recovery only on the first component. Supply one value each for `Dinf`, `a` and `cinf`. |
+- **Kinematic hardening.** Supply one modulus `C` per backstress component.
+  For linear kinematic hardening, the post-yield tangent `tm` can replace
+  `C` using `C = tm/(1 - tm/E)`.
+- **Recovery.** Give one nonnegative initial rate `go` per nonlinear
+  component. With `p` alone, the rate approaches `ginf` at rate `a`.
+  With `pq`, `Do` and `Dinf` are the initial and limiting recovery targets.
+  The rates `a` and `cinf` act on `p` and `q`, respectively. Supply one
+  entry per component except for the reductions above. Where the table
+  lists both `Do` and `Dinf`, you can replace that pair with `ainf = Dinf`
+  and `binf = Do - Dinf`. Choose one representation for a fit.
+- **Isotropic hardening.** `_NLIp` uses a fixed saturation radius `Rinf`
+  and rate `b`. For `_NLIpq`, the saturation target evolves from `Qo` toward
+  `Qinf`. The rates `b` and `c` act on `p` and `q`, respectively.
+- **Plastic strain memory.** `eta` partitions the growth and translation of
+  the memory surface.
+- **Yield plateau.** Supply the softening fraction `cR`, short-stage rate
+  `b_st` and transition radius `q_tr`.
 
-Replace `n` by a positive count, e.g. `CV2`. The B variants require at least
-two components. Use one entry per component in each recovery vector unless a
-reduction is specified. `go` is nonnegative. The full recovery parameterization
-also accepts `ainf = Dinf` and `binf = Do - Dinf` together. Choose one
-representation for a fit. Supply either `C` or `tm` for the linear models.
 Material construction rejects unknown coefficients and mixed parameterizations
 before simulation or calibration. Remove the matching
 switches and bounds when removing a coefficient. Keep descriptive fields under
@@ -639,6 +735,15 @@ carrying the reaction force. All nodes in the set must share the same
 **New analyses** require a licensed Abaqus/Standard installation and material
 parameters supplied through `-pf` or a dataset preset.
 
+Of the [material models](#model-keys-and-aliases), `LV` and `CVn` use Abaqus
+combined hardening. The package has no Abaqus material mapping for `LK`,
+`NLKn` or `NLKn_NLIpq`. All other models use a UMAT. Use a YP source for
+every key ending in `_YP` and a CM source for the remaining UMAT models.
+The source must match the number of backstress components and the intended
+constitutive law. A matching property layout alone cannot establish that the
+plateau and short-term hardening rules agree. Replaying existing curves
+requires no material definition.
+
 - **Input decks.** Place one deck per specimen in `template_dir`. For
   `sample.csv`, exactly one filename must end in `sample.inp`. If the
   path contains `{mknb}`, use the expanded model key (`NLK2pq_NLIpq` for `CM2`).
@@ -649,7 +754,7 @@ parameters supplied through `-pf` or a dataset preset.
   displacement boundary condition with a multiplier of `1.0`.
 - **Output.** If you use `--field_output` to generate the field requests,
   delimit the output block with `** OUTPUT REQUESTS` and `*End Step`.
-- **Memory models.** Configure a Fortran compiler for Abaqus and place
+- **User materials.** Configure a Fortran compiler for Abaqus and place
   exactly one compatible `.for` or `.f90` UMAT in `template_dir`. For
   `CM2`, use `abaqus/cm2.f90` with elements that have three direct and
   either one or three shear stress components.
@@ -674,7 +779,7 @@ your model. The supplied `examples/tension/fit.jsonc` is for `LK`.
 
 - `j2rin calibrate component` minimizes the RMS of specimen force errors. `-hk` and
   `-hko` include or omit exact component specimen names after configured exclusions.
-  Material aliases do not apply.
+  Material history aliases do not apply to component specimen names.
 - `j2rin calibrate hybrid` minimizes the sum of material and component errors.
   `-hk` and `-hko` select material histories. The component file controls
   specimen selection.
@@ -683,7 +788,8 @@ your model. The supplied `examples/tension/fit.jsonc` is for `LK`.
   trial's parameters. Select material histories as for hybrid calibration.
   Nested calibration uses `excludes_nested`.
 
-Nested fits require `-md tco` and `--ssbounds LOWER UPPER`. A zero
+Nested fits require `-md tco`, `--ssbounds LOWER UPPER` and a finite
+saturation stress. This excludes both linear kinematic models. A zero
 bound uses the starting material's saturated stress and scores those
 coefficients before optimization. The bounds must then be finite and
 increasing. The inner constraint at target `x` is the interval

@@ -163,22 +163,38 @@ for strain-only simulations, ramp detection and ZIP archives.
 
 ## Constitutive models
 
-| Model | Hardening behavior |
-| --- | --- |
-| `LK` | Linear kinematic hardening |
-| `LV` | Linear kinematic and nonlinear isotropic hardening |
-| `CVn` | Nonlinear kinematic and isotropic hardening |
-| `CMn` | Kinematic and isotropic hardening with plastic strain memory |
-| `CMAn`, `CMBn` | Reduced forms of the memory-dependent kinematic hardening law |
-| `YPn` | Memory-dependent hardening with an initial yield plateau |
-| `YPBn` | Reduced form of `YPn` with evolving recovery only for the first backstress component |
+Use an expanded key or its alias for `simulate(model=...)` and `-mknb`.
+The table lists all material models. Names are case-sensitive. Replace `n`
+with the number of backstress components, for example `YPB2` for
+`NLK2Bpq_NLIpq_YP`. A dash means the model has no alias.
 
-Replace `n` with the number of backstress components. Use a positive integer
-for `CVn`, `CMn`, `CMAn` and `YPn`. Both `CMBn` and `YPBn` require at least two
-components.
+| Expanded key | Alias | Hardening behavior |
+| --- | --- | --- |
+| `LK` | — | Linear kinematic hardening |
+| `LK_NLIp` | `LV` | Linear kinematic and nonlinear isotropic hardening |
+| `NLKn` | — | Nonlinear kinematic hardening with constant recovery rates |
+| `NLKnp` | — | Kinematic hardening only, with recovery rates that evolve with accumulated plastic strain |
+| `NLKnpq` | — | Kinematic hardening only, with recovery rates that also depend on plastic strain memory |
+| `NLKn_NLIp` | `CVn` | Constant recovery rates and nonlinear isotropic hardening |
+| `NLKnp_NLIp` | — | Recovery rates and isotropic hardening depend on accumulated plastic strain |
+| `NLKnpq_NLIp` | — | Plastic strain memory affects recovery rates only |
+| `NLKnApq_NLIp` | `CMAn` | `NLKnpq_NLIp` with the initial recovery targets fixed at the initial rates |
+| `NLKnBpq_NLIp` | `CMBn` | `CMAn` with evolving recovery only for the first backstress component |
+| `NLKn_NLIpq` | — | Constant recovery rates and isotropic hardening with plastic strain memory |
+| `NLKnp_NLIpq` | — | Recovery rates evolve with accumulated plastic strain. Memory affects isotropic hardening only |
+| `NLKnpq_NLIpq` | `CMn` | Plastic strain memory affects both recovery rates and isotropic hardening |
+| `NLKn_NLIp_YP` | — | Initial yield plateau followed by `CVn` hardening |
+| `NLKnp_NLIp_YP` | — | Initial yield plateau followed by `NLKnp_NLIp` hardening |
+| `NLKnpq_NLIp_YP` | — | Initial yield plateau followed by `NLKnpq_NLIp` hardening |
+| `NLKn_NLIpq_YP` | — | Initial yield plateau followed by `NLKn_NLIpq` hardening |
+| `NLKnp_NLIpq_YP` | — | Initial yield plateau followed by `NLKnp_NLIpq` hardening |
+| `NLKnpq_NLIpq_YP` | `YPn` | Initial yield plateau followed by `CMn` hardening |
+| `NLKnBpq_NLIpq_YP` | `YPBn` | `YPn` with the same recovery restrictions as `CMBn` |
 
-The [material parameter guide](docs/WORKFLOWS.md#choose-a-material)
-lists the required coefficients for each model family.
+Use a positive integer for `n`. The two B variants require at least two
+components. Expanded keys can omit the count when the coefficients supply it.
+See the [model keys and aliases](docs/WORKFLOWS.md#model-keys-and-aliases)
+for two-component examples, required coefficients and unsupported combinations.
 
 ## Workflows
 
@@ -195,8 +211,8 @@ files, or both. Append `--help` to a command for its options.
 You can [evaluate component results from CSV files](docs/WORKFLOWS.md#component-replay-and-calibration)
 without Abaqus. New analyses require a licensed Abaqus/Standard installation,
 material parameters and [one `.inp` file per specimen](docs/WORKFLOWS.md#abaqus-input-requirements).
-Models with plastic strain memory also require a configured Fortran compiler
-and a compatible UMAT. For `CM2`, use [`abaqus/cm2.f90`](abaqus/cm2.f90).
+Models that use a UMAT require a configured Fortran compiler and a compatible
+source file. For `CM2`, use [`abaqus/cm2.f90`](abaqus/cm2.f90).
 
 ## Citation and related research
 

@@ -19,8 +19,9 @@ def simulate(
         strain: Finite vector of true axial strains of shape (n,), starting
             at zero. Strains are fractions, positive in tension. The sequence
             is used as given, including reversals and repeated values.
-        model: Material key such as ``LK``, ``CV2``, ``CMB2`` or ``YPB2``.
-            A numerical suffix counts backstress components.
+        model: Case-sensitive key such as ``LK``, ``NLK2p`` or ``NLK2p_NLIpq_YP``,
+            or an alias such as ``CV2`` or ``YPB2``. The number counts backstress
+            components. Expanded keys can infer it from the coefficients.
         parameters: Physical coefficients for this model. Use one consistent
             stress unit for the modulus, yield stress and hardening moduli.
             Poisson's ratio ``nu`` is dimensionless and defaults to 0.3.

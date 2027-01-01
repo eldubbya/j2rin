@@ -114,7 +114,7 @@ def simulate_components(
                 cpy_jobops.modify_output(working_names, settings["abaqus_set"])
             previous = {path: _file_version(path) for path in map(Path, databases)}
             outputs = cpy_jobops.execute_jobs(
-                working_names, settings["job_queue_limit"], umat="pq" in mknb
+                working_names, settings["job_queue_limit"], umat=cpy_jobops.requires_umat(mknb)
             )
             _record_processes(directory, "jobs", outputs)
             for name, output in zip(working_names, outputs, strict=True):

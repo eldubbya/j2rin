@@ -183,7 +183,8 @@ class _CommonOptions(ProjectOptions):
         str,
         Parameter(
             alias="-mknb",
-            help="Model key or alias, e.g. `CV2`, `CMB2`, `YPB2`.",
+            help="Case-sensitive model key or alias, e.g. `NLK2p`, `CV2`, `YPB2`. "
+            "See Model keys and aliases in the workflow guide.",
             group=DATA_OPTIONS,
         ),
     ]
